@@ -1,0 +1,628 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>La gran familia de Jesús</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+/* Layout: una pantalla completa por "parada", como vagones de un tren; barra inferior fija para avanzar. */
+:root{
+  --bg:#EDF1EA; --surface:#FBFCF8; --ink:#25333C; --ink-soft:#56656D; --line:#D3DCD0;
+  --butter:#F3DD9A; --sky:#C9DDEA; --peach:#F2CDBA; --sage:#C3D8BA; --lilac:#DAD3EC;
+  --accent:#3B6A8A; --accent-ink:#FFFFFF; --good:#2D7A4C; --bad:#B0463A; --shadow:rgba(37,51,60,.10);
+  --f-display:'Fredoka', 'Trebuchet MS', Verdana, sans-serif;
+  --f-body:'Nunito', Verdana, 'Segoe UI', sans-serif;
+  --t-hero:clamp(2.4rem, 5.6vw, 5.2rem);
+  --t-h2:clamp(1.9rem, 4vw, 3.4rem);
+  --t-h3:clamp(1.2rem, 2vw, 1.75rem);
+  --t-body:clamp(1.05rem, 1.55vw, 1.4rem);
+  --t-small:clamp(.92rem, 1.15vw, 1.08rem);
+  --r:22px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1B2227; --surface:#242D33; --ink:#EEF2EC; --ink-soft:#B2BEC4; --line:#37434B;
+  --butter:#5E5226; --sky:#2C4859; --peach:#5A3D31; --sage:#33503A; --lilac:#433D5B;
+  --accent:#8EBAD8; --accent-ink:#10202A; --good:#7DCB98; --bad:#F09A8C; --shadow:rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B2227; --surface:#242D33; --ink:#EEF2EC; --ink-soft:#B2BEC4; --line:#37434B;
+  --butter:#5E5226; --sky:#2C4859; --peach:#5A3D31; --sage:#33503A; --lilac:#433D5B;
+  --accent:#8EBAD8; --accent-ink:#10202A; --good:#7DCB98; --bad:#F09A8C; --shadow:rgba(0,0,0,.35); color-scheme:dark}
+
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--t-body);line-height:1.45;overflow:hidden}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.1;text-wrap:balance;margin:0}
+p{margin:0}
+
+.app{height:100%;display:flex;flex-direction:column}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:clamp(20px,4vw,64px) clamp(16px,5vw,88px) clamp(20px,3vw,40px);
+  display:flex;flex-direction:column;gap:clamp(14px,2.2vw,28px);
+  opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .45s ease, transform .45s ease, visibility 0s .45s}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease, transform .45s ease}
+.slide.left{transform:translateX(-40px)}
+.inner{width:100%;max-width:1400px;margin-inline:auto;display:flex;flex-direction:column;gap:clamp(14px,2.2vw,28px);flex:1}
+.eyebrow{font-weight:800;font-size:var(--t-small);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.h2{font-size:var(--t-h2);font-weight:700}
+.lead{color:var(--ink-soft);max-width:60ch}
+.row{display:flex;gap:clamp(12px,2vw,24px);flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+@media (max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border-radius:var(--r);padding:clamp(18px,2.4vw,32px);box-shadow:0 6px 24px var(--shadow);min-width:0}
+.pill{display:inline-flex;align-items:center;gap:.4em;border-radius:999px;padding:.55em 1.1em;font-weight:700;border:0;background:var(--surface);box-shadow:0 3px 12px var(--shadow)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;padding:.75em 1.4em;font-weight:800;background:var(--accent);color:var(--accent-ink);font-size:var(--t-body);min-height:52px}
+.btn.soft{background:var(--surface);color:var(--ink);box-shadow:0 3px 12px var(--shadow)}
+.tap-hint{font-size:var(--t-small);color:var(--ink-soft);font-weight:700}
+.bg-butter{background:var(--butter)}.bg-sky{background:var(--sky)}.bg-peach{background:var(--peach)}.bg-sage{background:var(--sage)}.bg-lilac{background:var(--lilac)}
+
+/* Barra de navegación */
+.nav{display:flex;align-items:center;gap:12px;padding:10px clamp(12px,3vw,32px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line)}
+.navbtn{width:60px;height:60px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;flex:none}
+.navbtn.next{background:var(--accent);color:var(--accent-ink)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.navbtn svg{width:28px;height:28px}
+.dots{flex:1;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;min-width:0}
+.dot{width:14px;height:14px;border-radius:50%;border:0;background:var(--line);padding:0;transition:width .3s, background .3s}
+.dot.on{width:36px;border-radius:8px;background:var(--accent)}
+.count{font-weight:800;font-variant-numeric:tabular-nums;color:var(--ink-soft);font-size:var(--t-small);min-width:4.5ch;text-align:center}
+.tools{display:flex;gap:8px}
+.tool{border:0;background:var(--bg);border-radius:999px;padding:.55em 1em;font-weight:700;font-size:var(--t-small);min-height:44px}
+@media (max-width:560px){.tools .hide-sm{display:none}.navbtn{width:52px;height:52px}}
+
+/* Notas para la catequista */
+.notes{position:absolute;right:clamp(12px,3vw,32px);bottom:12px;width:min(440px,calc(100% - 24px));max-height:70%;overflow:auto;background:var(--surface);border-radius:var(--r);box-shadow:0 12px 40px var(--shadow);padding:22px 24px;font-size:var(--t-small);z-index:5;display:flex;flex-direction:column;gap:10px}
+.notes h3{font-size:1.15rem}
+
+/* 1 Portada */
+.cover{justify-content:center}
+.cover h1{font-size:var(--t-hero);font-weight:700;max-width:14ch}
+.cover h1 span{display:block;color:var(--accent)}
+.qlist{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;max-width:1200px}
+.qbtn{text-align:left;border:0;border-radius:var(--r);padding:18px 20px;font-weight:700;display:flex;gap:14px;align-items:center;min-height:76px;box-shadow:0 4px 16px var(--shadow)}
+.qnum{font-family:var(--f-display);font-size:1.6em;font-weight:700;line-height:1;opacity:.75}
+.qbtn .qok{margin-left:auto;font-size:.85em;opacity:0;transition:opacity .3s}
+.qbtn.done .qok{opacity:1}
+
+/* Tarjetas que giran */
+.flip{perspective:1200px;border:0;background:none;padding:0;text-align:left;min-height:clamp(240px,34vh,340px)}
+.flip-in{position:relative;width:100%;height:100%;min-height:inherit;transition:transform .7s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.flip.open .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:var(--r);padding:clamp(18px,2.6vw,34px);display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 24px var(--shadow);overflow:auto}
+.face.back{transform:rotateY(180deg);background:var(--surface)}
+.big-word{font-family:var(--f-display);font-size:clamp(2.4rem,5vw,4.4rem);font-weight:700;line-height:1}
+.word-chip{font-family:var(--f-display);font-weight:600}
+
+/* Pedro piedra */
+.petra{display:flex;align-items:center;gap:clamp(10px,2vw,24px);flex-wrap:wrap}
+.morph{font-family:var(--f-display);font-weight:700;font-size:clamp(2.2rem,5vw,4.2rem);border:0;border-radius:var(--r);padding:.15em .6em;background:var(--butter);min-width:5.5ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+textarea{width:100%;min-height:150px;border-radius:18px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:14px 18px;font:inherit;resize:vertical}
+.check{display:flex;gap:14px;align-items:center;background:var(--surface);border-radius:18px;padding:14px 18px;font-weight:700;box-shadow:0 3px 10px var(--shadow);cursor:pointer}
+.check input{width:28px;height:28px;flex:none;accent-color:var(--accent)}
+.check:has(input:checked){background:var(--sage)}
+.fill{font-family:var(--f-display);font-weight:500;font-size:clamp(1.4rem,2.6vw,2.3rem);line-height:2.3}
+.blank{display:inline-flex;gap:8px;vertical-align:middle;margin-inline:4px}
+.opt{border:0;border-radius:14px;padding:.1em .7em;font-family:var(--f-body);font-weight:800;font-size:.8em;background:var(--surface);box-shadow:0 3px 10px var(--shadow);line-height:1.6}
+.opt.wrong{background:var(--peach);text-decoration:line-through}
+.filled{background:var(--sage);border-radius:14px;padding:.05em .6em;font-weight:700}
+@media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.step{border-radius:var(--r);padding:18px;background:var(--surface);box-shadow:0 4px 16px var(--shadow);display:flex;flex-direction:column;gap:6px;transition:opacity .4s, transform .4s}
+.step.hide{opacity:.18;transform:translateY(8px)}
+.step b{font-family:var(--f-display);font-size:var(--t-h3);font-weight:600}
+.quote{font-family:var(--f-display);font-size:clamp(1.4rem,2.6vw,2.2rem);font-weight:500;line-height:1.25}
+
+/* Tren */
+.train-wrap{overflow-x:auto;padding:6px 2px 4px}
+.train{display:flex;align-items:flex-end;gap:10px;min-width:720px;position:relative;padding-bottom:26px}
+.train::after{content:"";position:absolute;left:0;right:0;bottom:6px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--ink-soft) 0 18px,transparent 18px 30px);opacity:.35}
+.wagon{position:relative;flex:1;border:0;border-radius:18px 18px 10px 10px;padding:18px 14px 30px;text-align:center;font-family:var(--f-display);font-weight:600;font-size:clamp(1rem,1.6vw,1.35rem);box-shadow:0 4px 14px var(--shadow);transition:transform .25s}
+.wagon::before,.wagon::after{content:"";position:absolute;bottom:-14px;width:28px;height:28px;border-radius:50%;background:var(--ink);border:5px solid var(--surface)}
+.wagon::before{left:18%}.wagon::after{right:18%}
+.wagon.sel{transform:translateY(-8px)}
+.wagon small{display:block;font-family:var(--f-body);font-weight:700;font-size:.8em;opacity:.75}
+.engine{flex:1.2;background:var(--accent);color:var(--accent-ink);border-radius:18px 40px 10px 10px}
+.timeline{display:flex;justify-content:space-between;font-weight:800;font-size:var(--t-small);color:var(--ink-soft);min-width:720px;font-variant-numeric:tabular-nums}
+.info{border-radius:var(--r);padding:clamp(16px,2vw,26px);background:var(--surface);box-shadow:0 4px 16px var(--shadow);display:flex;gap:16px;align-items:flex-start;min-height:110px}
+.info b{font-family:var(--f-display);font-size:var(--t-h3);display:block}
+.marks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:760px){.marks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mark{border:0;border-radius:18px;padding:14px 16px;text-align:left;min-height:96px;display:flex;flex-direction:column;gap:4px;box-shadow:0 3px 12px var(--shadow)}
+.mark b{font-family:var(--f-display);font-size:var(--t-h3);font-weight:600}
+.mark span{font-size:var(--t-small);opacity:0;transition:opacity .3s}
+.mark.open span{opacity:1}
+
+/* Papa */
+.reveal-box{border-radius:var(--r);background:var(--butter);padding:clamp(20px,3vw,40px);display:flex;flex-direction:column;gap:14px;min-height:280px;justify-content:center}
+.pope-name{font-family:var(--f-display);font-size:clamp(3rem,7vw,6rem);font-weight:700;line-height:1}
+.ladder{display:flex;flex-direction:column;gap:10px}
+.rung{border:0;border-radius:18px;padding:14px 18px;text-align:left;display:flex;flex-direction:column;gap:2px;box-shadow:0 3px 12px var(--shadow);transition:margin .3s}
+.rung b{font-family:var(--f-display);font-size:var(--t-h3);font-weight:600}
+.rung span{font-size:var(--t-small);max-height:0;overflow:hidden;transition:max-height .35s}
+.rung.open span{max-height:6em}
+
+/* Comparación */
+.compare{display:flex;flex-direction:column;gap:10px}
+.crow{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:10px;align-items:stretch}
+.crow > *{border-radius:16px;padding:14px 16px;min-width:0}
+.chead{font-family:var(--f-display);font-weight:600;font-size:var(--t-h3)}
+.cq{border:0;text-align:left;font-weight:800;background:var(--surface);box-shadow:0 3px 12px var(--shadow)}
+.ca{background:var(--surface);transition:opacity .35s;font-size:var(--t-small)}
+.crow:not(.open) .ca{opacity:.12}
+@media (max-width:700px){.crow{grid-template-columns:1fr 1fr}.crow .cq{grid-column:1/-1}.crow.headrow > :first-child{display:none}}
+
+/* Objetos */
+.modes{display:flex;gap:8px;flex-wrap:wrap}
+.mode{border:0;border-radius:999px;padding:.5em 1.1em;font-weight:800;background:var(--surface);box-shadow:0 3px 10px var(--shadow);min-height:48px}
+.mode.on{background:var(--accent);color:var(--accent-ink)}
+.objects{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.obj{border:0;border-radius:18px;background:var(--surface);padding:14px 8px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:var(--t-small);box-shadow:0 3px 12px var(--shadow);transition:transform .2s, background .3s}
+.obj svg{width:56px;height:56px}
+.obj:active{transform:scale(.96)}
+.obj.right{background:var(--sage)}.obj.wrong{background:var(--peach)}
+.obj.sel{outline:3px solid var(--accent)}
+.clue{display:flex;gap:16px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+
+/* Crucigrama */
+.cw-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(14px,2.4vw,32px);align-items:start}
+@media (max-width:900px){.cw-layout{grid-template-columns:minmax(0,1fr)}}
+.clues{display:flex;flex-direction:column;gap:6px}
+.cl{border:0;text-align:left;border-radius:14px;padding:10px 14px;background:var(--surface);font-size:var(--t-small);font-weight:700;box-shadow:0 2px 8px var(--shadow);display:flex;gap:10px;align-items:baseline}
+.cl.on{background:var(--sky)}
+.cl.solved{color:var(--ink-soft)}
+.cl .n{font-family:var(--f-display);font-weight:700;min-width:1.4em}
+.cw-wrap{overflow-x:auto}
+.cw{display:grid;gap:4px;width:max-content;margin-inline:auto}
+.cell{width:clamp(22px,2.5vw,40px);aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:clamp(.8rem,1.5vw,1.3rem);border:0;padding:0}
+.cell.box{background:var(--surface);box-shadow:inset 0 0 0 2px var(--line)}
+.cell.key{background:var(--butter);box-shadow:none}
+.cell.hot{box-shadow:inset 0 0 0 3px var(--accent)}
+.cell.pop{animation:pop .35s ease}
+@keyframes pop{50%{transform:scale(1.18)}}
+.commit{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.commit input{flex:1;min-width:0;min-height:52px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--ink);padding:0 20px;font:inherit}
+
+/* Repaso */
+.vf{display:flex;flex-direction:column;gap:10px}
+.vfrow{display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:18px;padding:12px 14px 12px 20px;box-shadow:0 3px 10px var(--shadow);flex-wrap:wrap}
+.vfrow p{flex:1;min-width:12ch;font-weight:700}
+.vfrow .why{flex-basis:100%;font-size:var(--t-small);color:var(--ink-soft);font-weight:600}
+.vbtn{width:58px;height:52px;border-radius:14px;border:0;font-family:var(--f-display);font-weight:700;font-size:1.3rem;background:var(--bg)}
+.vfrow.ok{background:var(--sage)}.vfrow.no{background:var(--peach)}
+.score{font-family:var(--f-display);font-weight:600;font-size:var(--t-h3);font-variant-numeric:tabular-nums}
+.tiles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tile{width:clamp(52px,7vw,84px);aspect-ratio:1;border:0;border-radius:16px;font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.6rem);background:var(--surface);box-shadow:0 4px 14px var(--shadow)}
+.tile.used{opacity:.2;pointer-events:none}
+.slots{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.slot{width:clamp(52px,7vw,84px);aspect-ratio:1;border-radius:16px;border:3px dashed var(--line);display:grid;place-items:center;font-family:var(--f-display);font-weight:700;font-size:clamp(1.6rem,3.4vw,2.6rem)}
+.slots.win .slot{border-style:solid;border-color:transparent;background:var(--sage)}
+.cheer{font-family:var(--f-display);font-weight:600;font-size:var(--t-h3);text-align:center;min-height:1.5em;color:var(--good)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+
+.spark{position:fixed;width:12px;height:12px;border-radius:3px;pointer-events:none;z-index:20;animation:fall 1.3s ease-out forwards}
+@keyframes fall{to{transform:translate(var(--dx),var(--dy)) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="app">
+<main class="stage" id="stage">
+
+<!-- 1 PORTADA -->
+<section class="slide cover" data-note="Bienvenida. Pregunta: ¿quién fue a una iglesia esta semana? ¿Cómo se llama tu parroquia aquí en Londres? Lee las 5 preguntas en voz alta: al final del día las van a contestar ellos solos. Cada pregunta se marca con ✓ cuando la visitan. Pueden tocar una pregunta para ir directo a ella.">
+ <div class="inner" style="justify-content:center">
+  <p class="eyebrow">Catequesis · Tema 8</p>
+  <h1>La Iglesia, <span>la gran familia de Jesús</span></h1>
+  <p class="lead">Hoy vamos a descubrir cinco preguntas. Al terminar, ¡tú vas a saber contestarlas todas!</p>
+  <div class="qlist" id="qlist">
+   <button class="qbtn bg-sky" data-go="1" data-q="1"><span class="qnum">1</span>¿Qué es la Iglesia?<span class="qok">✓</span></button>
+   <button class="qbtn bg-sage" data-go="3" data-q="2"><span class="qnum">2</span>¿Para qué existe?<span class="qok">✓</span></button>
+   <button class="qbtn bg-butter" data-go="4" data-q="3"><span class="qnum">3</span>¿Quién es el Papa?<span class="qok">✓</span></button>
+   <button class="qbtn bg-lilac" data-go="5" data-q="4"><span class="qnum">4</span>¿Católicos y anglicanos son iguales?<span class="qok">✓</span></button>
+   <button class="qbtn bg-peach" data-go="7" data-q="5"><span class="qnum">5</span>¿Por qué vamos y qué hago yo?<span class="qok">✓</span></button>
+  </div>
+  <div><button class="btn" data-next>Empezar el viaje →</button></div>
+ </div>
+</section>
+
+<!-- 2 QUÉ ES -->
+<section class="slide" data-q="1" data-note="Pregunta: si la iglesia de tu barrio estuviera vacía, ¿seguiría habiendo Iglesia? Deja que piensen y luego giren las tarjetas. El edificio es importante (es la casa de Dios y allí está Jesús en el sagrario), pero la Iglesia con mayúscula son las personas unidas a Jesús, que es la Cabeza. Toquen los países: todos somos la misma familia. Eso significa 'católica': universal.">
+ <div class="inner">
+  <p class="eyebrow">Pregunta 1</p>
+  <h2 class="h2">¿Qué es la Iglesia? Tiene dos significados</h2>
+  <div class="grid2">
+   <button class="flip" aria-label="Girar tarjeta: iglesia con minúscula">
+    <div class="flip-in">
+     <div class="face bg-sky"><span class="tap-hint">Toca para girar</span><span class="big-word">iglesia</span><span class="word-chip">con minúscula</span></div>
+     <div class="face back"><h3 style="font-size:var(--t-h3)">Es el edificio</h3><p>La casa de Dios, el templo de los cristianos, donde nos reunimos a rezar. Las parroquias, las catedrales y las ermitas son iglesias.</p></div>
+    </div>
+   </button>
+   <button class="flip" aria-label="Girar tarjeta: Iglesia con mayúscula">
+    <div class="flip-in">
+     <div class="face bg-butter"><span class="tap-hint">Toca para girar</span><span class="big-word">Iglesia</span><span class="word-chip">con MAYÚSCULA</span></div>
+     <div class="face back"><h3 style="font-size:var(--t-h3)">Somos las personas</h3><p>La gran familia de todos los bautizados que pertenecen a Cristo. ¡La Iglesia somos nosotros, unidos a Jesús!</p></div>
+    </div>
+   </button>
+  </div>
+  <div class="card" style="display:flex;flex-direction:column;gap:12px">
+   <p>La palabra viene del griego <b>ekklesía</b>: asamblea, convocación, comunidad. Jesús es nuestro Señor y nosotros somos su <b>equipo internacional</b>, de todos los países, razas y lenguas. Eso significa <b>católica</b>: universal.</p>
+   <p class="tap-hint">¿De dónde es tu familia? Toca tu país.</p>
+   <div class="row" id="countries" style="gap:10px">
+    <button class="pill">Colombia</button><button class="pill">Perú</button><button class="pill">Ecuador</button><button class="pill">Bolivia</button><button class="pill">Venezuela</button><button class="pill">México</button><button class="pill">Brasil</button><button class="pill">España</button><button class="pill">Inglaterra</button><button class="pill">Otro país</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 3 FUNDADOR -->
+<section class="slide" data-q="1" data-note="Muestra la hoja de san Pedro con las llaves. Toca 'Pedro' para ver que significa piedra. Avanza la historia paso a paso con el botón. Pregunta: ¿por qué lleva llaves? (Jesús le confió cuidar y guiar a la Iglesia.) Idea: construir una torre con libros; si la base es fuerte, no se cae.">
+ <div class="inner">
+  <p class="eyebrow">Pregunta 1 · ¿Quién la empezó?</p>
+  <h2 class="h2">Jesús fundó la Iglesia sobre una piedra</h2>
+  <div class="grid2" style="align-items:stretch">
+   <div class="card" style="display:flex;flex-direction:column;gap:16px;justify-content:center">
+    <div class="petra"><button class="morph" id="morph" aria-label="Cambiar palabra">Pedro</button><span style="font-family:var(--f-display);font-size:clamp(2rem,4vw,3.4rem);font-weight:700">=</span><span class="morph" style="background:var(--sky)" id="morph2">?</span></div>
+    <p class="tap-hint">Toca «Pedro» para descubrir qué significa su nombre.</p>
+   </div>
+   <div class="card bg-butter" style="display:flex;flex-direction:column;gap:14px;justify-content:center">
+    <svg viewBox="0 0 120 40" width="120" height="40" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="20" cy="20" r="12"/><path d="M32 20h76M92 20v12M104 20v9"/></g></svg>
+    <p class="quote">«Tú eres Pedro, y sobre esta piedra edificaré mi Iglesia».</p>
+    <p style="font-weight:800">Mateo 16, 18</p>
+   </div>
+  </div>
+  <div class="steps" id="steps">
+   <div class="step"><b>1 · Los doce</b><span>Jesús eligió a 12 amigos: los apóstoles.</span></div>
+   <div class="step hide"><b>2 · El testigo</b><span>Pedro vio la vida, la muerte y la resurrección de Jesús.</span></div>
+   <div class="step hide"><b>3 · La cabeza</b><span>Jesús confió la Iglesia a los apóstoles, con Pedro como cabeza.</span></div>
+   <div class="step hide"><b>4 · Al mundo entero</b><span>Jesús los envió a todos los pueblos (Mt 28, 18-20). Los apóstoles salieron a anunciarlo.</span></div>
+   <div class="step hide"><b>5 · Jerusalén</b><span>Pedro guió a la primera comunidad cristiana.</span></div>
+   <div class="step hide"><b>6 · Roma</b><span>Después lideró la comunidad cristiana en Roma, donde, según la tradición, dio su vida por Jesús. ¡Fue el primer Papa!</span></div>
+  </div>
+  <div><button class="btn soft" id="stepBtn">Siguiente paso de la historia</button></div>
+ </div>
+</section>
+
+<!-- 4 PARA QUÉ -->
+<section class="slide" data-q="2" data-note="Usa la página del tren del libro (p. 75). Toquen cada vagón. Pregunta: ¿en qué vagón estás hoy? (¡Catequesis!) ¿Cómo nos subimos? Con el bautismo. ¿Cómo nos quedamos? Yendo a misa, rezando, aprendiendo y ayudando. Abajo: las 4 notas de la Iglesia del Credo (una, santa, católica y apostólica), para los más grandes.">
+ <div class="inner">
+  <p class="eyebrow">Pregunta 2</p>
+  <h2 class="h2">¿Para qué existe? Para que todos conozcan a Jesús</h2>
+  <p class="lead">La semilla del Evangelio que sembró Jesús creció como un gran árbol: la Iglesia, la gran familia de los cristianos, que nos da a conocer a Jesús. Es como un tren que salió hace 2000 años y sigue avanzando… ¡con nosotros dentro!</p>
+  <div class="train-wrap">
+   <div class="train" id="train">
+    <button class="wagon bg-peach" data-w="2">Cáritas<small>Servir</small></button>
+    <button class="wagon bg-sage" data-w="1">Eucaristía<small>Celebrar</small></button>
+    <button class="wagon bg-sky" data-w="0">Catequesis<small>Anunciar</small></button>
+    <button class="wagon engine" data-w="3">Jesús<small>nos guía</small></button>
+   </div>
+   <div class="timeline"><span>Año 0</span><span>Año 33</span><span>… 2000 años …</span><span>Hoy, en Londres</span></div>
+  </div>
+  <div class="info" id="trainInfo" aria-live="polite"><div><b>Toca un vagón</b><span>Cada vagón es una tarea de la Iglesia.</span></div></div>
+  <p class="tap-hint">En el Credo decimos que la Iglesia es… (toca cada palabra)</p>
+  <div class="marks">
+   <button class="mark bg-sky"><b>Una</b><span>Una sola comunidad: todos los que pertenecen a Cristo.</span></button>
+   <button class="mark bg-sage"><b>Santa</b><span>Porque santo es el Dios que actúa en ella.</span></button>
+   <button class="mark bg-butter"><b>Católica</b><span>Universal: es enviada a todos.</span></button>
+   <button class="mark bg-lilac"><b>Apostólica</b><span>Se apoya en el fundamento de los apóstoles.</span></button>
+  </div>
+  <div class="card"><p><b>Y la comunión de los santos:</b> todos los que pertenecen a Jesús estamos unidos, los que vivimos en la tierra y los santos del cielo.</p></div>
+ </div>
+</section>
+
+<!-- 5 PAPA -->
+<section class="slide" data-q="3" data-note="Ejercicio del libro (p. 75): 'Escribe el nombre del Papa' → León XIV. Primero pregunta si alguien sabe su nombre y luego toca para revelarlo. Muchos niños se emocionan al saber que vivió en Perú (Chiclayo). Pregunta: ¿cómo se llama nuestro obispo? (Arquidiócesis de Southwark al sur del Támesis, Westminster al norte: confirma la de tu parroquia.) Recalca: el Papa no es un jefe que manda, es un pastor que sirve.">
+ <div class="inner">
+  <p class="eyebrow">Pregunta 3</p>
+  <h2 class="h2">¿Quién es el Papa? El sucesor de san Pedro</h2>
+  <div class="grid2" style="align-items:start">
+   <div class="reveal-box" id="popeBox">
+    <p class="eyebrow" style="color:inherit">¿Cómo se llama nuestro Papa?</p>
+    <div id="popeHidden"><button class="btn" id="popeBtn">Descubrir su nombre</button></div>
+    <div id="popeShown" hidden>
+     <p class="pope-name">León XIV</p>
+     <p style="margin-top:10px">Se llama Robert Prevost. Fue elegido el <b>8 de mayo de 2025</b> y es el Papa número <b>267</b>. Fue misionero y obispo en <b>Perú</b> muchos años y también es peruano. ¡Conoce bien Latinoamérica!</p>
+    </div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <h3 style="font-size:var(--t-h3)">El equipo de pastores</h3>
+    <p class="tap-hint">Toca cada uno para saber qué hace.</p>
+    <div class="ladder">
+     <button class="rung bg-butter"><b>El Papa</b><span>Guía y cuida a toda la Iglesia como pastor principal.</span></button>
+     <button class="rung bg-sky"><b>Los obispos</b><span>Son los sucesores de los apóstoles. Anuncian la Palabra de Dios y guían las comunidades de la Iglesia.</span></button>
+     <button class="rung bg-sage"><b>Sacerdotes y diáconos</b><span>Recibieron el sacramento del Orden. Ayudan a los obispos a cuidar la Iglesia como pastores.</span></button>
+     <button class="rung bg-peach"><b>Todos los fieles… ¡tú también!</b><span>Todos valemos lo mismo. Los pastores están para servir.</span></button>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 ANGLICANOS -->
+<section class="slide" data-q="4" data-note="Mensaje clave: NO es una competencia. Los anglicanos son nuestros hermanos cristianos (el libro: todos los bautizados pertenecen a Jesucristo) y rezamos por la unidad. Toquen cada pregunta. Muchos niños van a colegios 'C of E' (Church of England): es la Iglesia anglicana, y está bien. Algunas iglesias anglicanas también tienen sagrario, así que la mejor pista es el cartel de la puerta. Dato: Sarah Mullally es la primera mujer arzobispa de Canterbury (2026).">
+ <div class="inner">
+  <p class="eyebrow">Pregunta 4 · Aquí en Londres</p>
+  <h2 class="h2">Católicos y anglicanos: hermanos, pero no iguales</h2>
+  <div class="compare" id="compare">
+   <div class="crow headrow open"><span></span><span class="chead bg-butter">Católicos</span><span class="chead bg-sky">Anglicanos</span></div>
+   <div class="crow"><button class="cq">¿Creen en Jesús?</button><span class="ca">Sí, y estamos bautizados</span><span class="ca">Sí, y están bautizados</span></div>
+   <div class="crow"><button class="cq">¿Siguen al Papa?</button><span class="ca">Sí, al Papa León XIV, sucesor de Pedro</span><span class="ca">No. El Rey Carlos III es su gobernador supremo</span></div>
+   <div class="crow"><button class="cq">¿Quién es su obispo principal?</button><span class="ca">El Papa, en Roma</span><span class="ca">La arzobispa de Canterbury, Sarah Mullally</span></div>
+   <div class="crow"><button class="cq">¿Los sacerdotes se casan?</button><span class="ca">Normalmente no</span><span class="ca">Sí pueden; también hay mujeres sacerdotes y obispas</span></div>
+  </div>
+  <div class="grid2">
+   <div class="card bg-lilac"><h3 style="font-size:var(--t-h3);margin-bottom:8px">¿Por qué se separaron?</h3><p>En 1534 el rey Enrique VIII quería anular su matrimonio. El Papa no lo aceptó, y el rey separó a la Iglesia de Inglaterra del Papa.</p></div>
+   <div class="card bg-sage"><h3 style="font-size:var(--t-h3);margin-bottom:8px">Truco para Londres</h3><p>Muchas iglesias se parecen por fuera. Busca en el cartel de la puerta: <b>Catholic</b> o <b>Roman Catholic</b>.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 DENTRO -->
+<section class="slide" data-note="Páginas 90-91 del libro. Modo Explorar: toquen cada objeto. Modo Adivina: lee la pista y que un niño toque el objeto correcto. El sagrario es especial: cuando la lámpara está encendida, Jesús está presente en la Eucaristía; por eso hacemos una genuflexión. Si se puede, hagan luego una visita a la iglesia de la parroquia para encontrar cada objeto.">
+ <div class="inner">
+  <p class="eyebrow">Juego</p>
+  <h2 class="h2">¿Qué hay dentro de una iglesia?</h2>
+  <p class="lead">En cualquier iglesia católica del mundo encuentras estas cosas. Si sabes cómo se llaman y para qué sirven, ¡la conoces muy bien!</p>
+  <div class="clue">
+   <div class="modes"><button class="mode on" data-mode="explore">Explorar</button><button class="mode" data-mode="guess">Adivina</button></div>
+   <span class="score" id="objScore" hidden></span>
+  </div>
+  <div class="info" id="objInfo" aria-live="polite"><div><b>Toca un objeto</b><span>Descubre para qué sirve.</span></div></div>
+  <div class="objects" id="objects"></div>
+ </div>
+</section>
+
+<!-- 8 POR QUÉ -->
+<section class="slide" data-q="5" data-note="Comparación: puedo hablar con mi abuela por videollamada desde Londres, pero cuando la visito y como con ella es diferente. Así es la misa: rezamos en todas partes, pero el domingo nos sentamos a la mesa de Jesús con toda la familia. Para quienes llegaron hace poco: la parroquia también es un lugar para hacer amigos y sentirse en casa. Cita: Marcos 10, 14.">
+ <div class="inner">
+  <p class="eyebrow">Pregunta 5 · Parte 1</p>
+  <h2 class="h2">Dios está en todas partes… ¿entonces por qué vamos a la iglesia?</h2>
+  <div class="grid2">
+   <button class="flip" style="min-height:170px"><div class="flip-in"><div class="face bg-sky"><span class="tap-hint">Razón 1</span><h3 style="font-size:var(--t-h3)">Para encontrarnos con Jesús</h3></div><div class="face back"><p>En la misa, Jesús está presente en la Eucaristía. ¡Es nuestra cita con Él!</p></div></div></button>
+   <button class="flip" style="min-height:170px"><div class="flip-in"><div class="face bg-sage"><span class="tap-hint">Razón 2</span><h3 style="font-size:var(--t-h3)">Para escuchar su Palabra</h3></div><div class="face back"><p>Desde el ambón se lee la Biblia: Dios nos habla a nosotros.</p></div></div></button>
+   <button class="flip" style="min-height:170px"><div class="flip-in"><div class="face bg-butter"><span class="tap-hint">Razón 3</span><h3 style="font-size:var(--t-h3)">Para rezar juntos</h3></div><div class="face back"><p>Rezamos como una familia, aunque vengamos de países distintos.</p></div></div></button>
+   <button class="flip" style="min-height:170px"><div class="flip-in"><div class="face bg-peach"><span class="tap-hint">Razón 4</span><h3 style="font-size:var(--t-h3)">Para celebrar el domingo</h3></div><div class="face back"><p>El domingo es el día del Señor: el día en que Jesús resucitó.</p></div></div></button>
+  </div>
+  <div class="card bg-lilac" style="display:flex;flex-direction:column;gap:12px">
+   <h3 style="font-size:var(--t-h3)">La Eucaristía nos hace discípulos de Jesús</h3>
+   <p class="tap-hint">Mira el dibujo del libro (p. 77): ¿cómo son discípulos estos niños? Toca lo que ves.</p>
+   <div class="row" id="scenes" style="gap:10px">
+    <button class="pill">Entran juntos a la parroquia</button><button class="pill">Escuchan y rezan en misa</button><button class="pill">Comparten lo que tienen</button><button class="pill">Ayudan a una persona ciega</button><button class="pill">Juegan con todos, sin dejar a nadie fuera</button>
+   </div>
+   <p><b>¿Los niños pueden entrar en la iglesia?</b> ¡Claro que sí! Jesús dijo: «Dejen que los niños vengan a mí».</p>
+  </div>
+ </div>
+</section>
+
+<!-- 9 DISCÍPULOS -->
+<section class="slide" data-q="5" data-note="Crucigrama del libro (p. 76): las letras amarillas forman DISCÍPULOS. Lee cada pista, deja que adivinen y toca para revelar. Al final: cada niño dice un talento suyo (cantar, dibujar, hablar dos idiomas…) y cómo usarlo en la parroquia. Hablar español e inglés es un talento: pueden ayudar a un niño recién llegado. Escriban el compromiso; lo comparten con sus padres en casa (p. 77).">
+ <div class="inner">
+  <p class="eyebrow">Pregunta 5 · Parte 2</p>
+  <h2 class="h2">¿Y yo qué hago? Ser discípulo de Jesús</h2>
+  <div class="tabs">
+   <button class="mode on" data-group="d" data-tab="cruci">Crucigrama</button>
+   <button class="mode" data-group="d" data-tab="hoy">Discípulos de hoy</button>
+   <button class="mode" data-group="d" data-tab="carta">Carta a Jesús</button>
+   <button class="mode" data-group="d" data-tab="familia">En familia</button>
+   <button class="mode" data-group="d" data-tab="compro">Mi compromiso</button>
+  </div>
+  <div class="cw-layout" id="tab-cruci">
+   <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+    <p style="font-weight:700">Los discípulos de Jesús somos los cristianos de ayer, de hoy y de mañana.</p>
+    <p class="tap-hint">Se nos reconoce porque… (toca una pista)</p>
+    <div class="clues" id="clues"></div>
+   </div>
+   <div style="display:flex;flex-direction:column;gap:14px;min-width:0">
+    <div class="cw-wrap"><div class="cw" id="cw"></div></div>
+    <div class="row" style="justify-content:center"><button class="btn soft" id="cwAll">Revelar todo</button></div>
+   </div>
+  </div>
+  <div id="tab-hoy" hidden style="display:flex;flex-direction:column;gap:18px">
+   <p class="lead">Muchas personas siguen hoy a Jesús como sus discípulos. Mira las escenas del libro (p. 76) y toca cada tarjeta.</p>
+   <div class="grid2">
+    <button class="flip" style="min-height:150px"><div class="flip-in"><div class="face bg-sky"><span class="tap-hint">Discípulos de hoy</span><h3 style="font-size:var(--t-h3)">Catequistas</h3></div><div class="face back"><p>Enseñan a los niños a conocer a Jesús, como en esta clase.</p></div></div></button>
+    <button class="flip" style="min-height:150px"><div class="flip-in"><div class="face bg-sage"><span class="tap-hint">Discípulos de hoy</span><h3 style="font-size:var(--t-h3)">Misioneros</h3></div><div class="face back"><p>Van lejos para anunciar a Jesús y ayudar a los pueblos, como hizo el Papa León XIV en Perú.</p></div></div></button>
+    <button class="flip" style="min-height:150px"><div class="flip-in"><div class="face bg-butter"><span class="tap-hint">Discípulos de hoy</span><h3 style="font-size:var(--t-h3)">Personas que ayudan</h3></div><div class="face back"><p>Como el abuelo que ayuda al niño que se cayó: cuidan a los demás.</p></div></div></button>
+    <button class="flip" style="min-height:150px"><div class="flip-in"><div class="face bg-peach"><span class="tap-hint">Discípulos de hoy</span><h3 style="font-size:var(--t-h3)">Los que hacen bien su trabajo</h3></div><div class="face back"><p>Delegados de clase, maestros, policías, enfermeros, políticos… cuidan del mundo para hacerlo mejor.</p></div></div></button>
+   </div>
+   <div class="card bg-lilac" style="display:flex;flex-direction:column;gap:8px">
+    <h3 style="font-size:var(--t-h3)">Somos un equipo</h3>
+    <p>El Papa Francisco decía que le gusta el fútbol porque los jugadores forman una unidad: si uno juega solo para él, pierde. Madre Teresa lo decía así: «Tú puedes hacer cosas que yo no puedo; yo puedo hacer cosas que tú no puedes. Juntos podemos hacer grandes cosas». Todos debemos trabajar con todas nuestras fuerzas por un mundo mejor. En la parroquia puedo ser <b>monaguillo</b>, <b>catequista</b> o cantar en el coro.</p>
+   </div>
+  </div>
+  <div id="tab-carta" hidden style="display:flex;flex-direction:column;gap:14px">
+   <p class="lead"><b>Hablamos con Jesús.</b> Escríbele una carta dándole gracias porque nos hace sus discípulos y nos da la Iglesia.</p>
+   <label for="cartaIn" class="tap-hint">Mi carta a Jesús</label>
+   <textarea id="cartaIn">Querido Jesús: gracias porque…</textarea>
+   <div class="row"><button class="btn" id="cartaBtn">Leer como oración</button></div>
+   <div class="card bg-butter" id="cartaOut" hidden><p id="cartaText" style="font-family:var(--f-display);font-size:var(--t-h3);white-space:pre-wrap"></p><p style="font-weight:800;margin-top:10px">Amén.</p></div>
+  </div>
+  <div id="tab-familia" hidden style="display:flex;flex-direction:column;gap:12px">
+   <p class="lead"><b>En familia.</b> Para hacer en casa esta semana:</p>
+   <label class="check" for="fam1"><input type="checkbox" id="fam1">Explica a tus padres qué significa el tren de la Iglesia.</label>
+   <label class="check" for="fam2"><input type="checkbox" id="fam2">Piensen juntos qué hacen en familia que los muestra como discípulos de Jesús.</label>
+   <label class="check" for="fam3"><input type="checkbox" id="fam3">Lean juntos tu carta a Jesús como una oración.</label>
+   <label class="check" for="fam4"><input type="checkbox" id="fam4">Pregunta en tu parroquia qué actividades hacen como discípulos de Jesús y escríbelo en tu cuaderno.</label>
+  </div>
+  <div id="tab-compro" hidden>
+   <div class="card" style="display:flex;flex-direction:column;gap:12px">
+    <h3 style="font-size:var(--t-h3)">Mi compromiso de esta semana</h3>
+    <form class="commit" id="commitForm"><label for="commitIn" class="tap-hint" style="flex-basis:100%">Escribe una acción que vas a hacer para ser mejor discípulo de Jesús:</label><input id="commitIn" placeholder="ayudar a un compañero nuevo" autocomplete="off"><button class="btn" type="submit">Guardar</button></form>
+    <p id="commitOut" class="cheer" style="text-align:left"></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 REPASO -->
+<section class="slide" data-note="Respuestas V/F con explicación al tocar. Dinámica alternativa: de pie = verdadero, sentados = falso. Luego 'Ordena las letras' (de la hoja Tema 8). Para cerrar, vuelvan a la portada: distintos niños contestan cada una de las 5 preguntas. Terminen con un Padre Nuestro juntos.">
+ <div class="inner">
+  <p class="eyebrow">Repaso final</p>
+  <h2 class="h2">¿Ya lo sabes?</h2>
+  <div class="tabs"><button class="mode on" data-group="r" data-tab="completa">Elige y completa</button><button class="mode" data-group="r" data-tab="vf">Verdadero o falso</button><button class="mode" data-group="r" data-tab="letras">Ordena las letras</button><button class="mode" data-go="0">Volver a las 5 preguntas</button></div>
+  <div id="tab-completa" class="card" style="display:flex;flex-direction:column;gap:14px">
+   <p class="tap-hint">Elige la palabra correcta para cada espacio.</p>
+   <p class="fill" id="fill">Los cristianos se reúnen en la <span class="blank" data-ans="iglesia" data-why="La sinagoga es donde rezan los judíos."><button class="opt">sinagoga</button><button class="opt">iglesia</button></span> para <span class="blank" data-ans="rezar" data-why="Comer está muy bien, ¡pero a la iglesia vamos a rezar!"><button class="opt">comer</button><button class="opt">rezar</button></span> y celebrar la <span class="blank" data-ans="eucaristía" data-why="Nochevieja es la fiesta del 31 de diciembre."><button class="opt">eucaristía</button><button class="opt">nochevieja</button></span>.</p>
+   <p class="cheer" id="fillCheer" aria-live="polite" style="text-align:left"></p>
+  </div>
+  <div id="tab-vf" hidden style="display:flex;flex-direction:column;gap:12px">
+   <span class="score" id="vfScore"></span>
+   <div class="vf" id="vf"></div>
+  </div>
+  <div id="tab-letras" hidden style="display:flex;flex-direction:column;gap:20px;align-items:center">
+   <p class="lead" style="text-align:center">Es la familia de los cristianos y también la casa de Dios. ¿Qué palabra es?</p>
+   <div class="slots" id="slots"></div>
+   <div class="tiles" id="tiles"></div>
+   <p class="cheer" id="letrasCheer" aria-live="polite"></p>
+   <button class="btn soft" id="letrasReset">Empezar de nuevo</button>
+  </div>
+ </div>
+</section>
+
+<aside class="notes" id="notes" hidden><h3>Notas para la catequista</h3><p id="notesText"></p></aside>
+</main>
+
+<nav class="nav" aria-label="Navegación">
+ <button class="navbtn" id="prev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <div class="dots" id="dots"></div>
+ <span class="count" id="count">1 / 10</span>
+ <div class="tools"><button class="tool" id="notesBtn" aria-pressed="false">Notas</button><button class="tool hide-sm" id="fsBtn">Pantalla completa</button></div>
+ <button class="navbtn next" id="next" aria-label="Siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+</div>
+
+<script>
+(function(){
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const slides=$$('.slide'), dots=$('#dots');
+let cur=0; const visitedQ=new Set();
+function store(k,v){try{localStorage.setItem(k,v)}catch(e){}} function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+slides.forEach((s,i)=>{const d=document.createElement('button');d.className='dot';d.setAttribute('aria-label','Ir a la pantalla '+(i+1));d.onclick=()=>go(i);dots.appendChild(d)});
+function go(i){
+  i=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,j)=>{s.classList.toggle('on',j===i);s.classList.toggle('left',j<i);s.setAttribute('aria-hidden',j===i?'false':'true');if('inert' in s)s.inert=j!==i});
+  $$('.dot').forEach((d,j)=>d.classList.toggle('on',j===i));
+  cur=i; $('#count').textContent=(i+1)+' / '+slides.length;
+  $('#prev').disabled=i===0; $('#next').disabled=i===slides.length-1;
+  const q=slides[i].dataset.q; if(q){visitedQ.add(q);$$('.qbtn').forEach(b=>b.classList.toggle('done',visitedQ.has(b.dataset.q)))}
+  $('#notesText').textContent=slides[i].dataset.note||'';
+  slides[i].scrollTop=0; store('iglesia-slide',String(i));
+}
+$('#prev').onclick=()=>go(cur-1); $('#next').onclick=()=>go(cur+1);
+$$('[data-next]').forEach(b=>b.onclick=()=>go(cur+1));
+$$('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key==='ArrowRight'||e.key==='PageDown')go(cur+1);if(e.key==='ArrowLeft'||e.key==='PageUp')go(cur-1)});
+let sx=null,sy=0;const st=$('#stage');
+st.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+st.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(dx)>80&&Math.abs(dx)>Math.abs(dy)*1.6){if(e.target.closest('.train-wrap,.cw-wrap'))return;go(cur+(dx<0?1:-1))}},{passive:true});
+$('#notesBtn').onclick=function(){const n=$('#notes');n.hidden=!n.hidden;this.setAttribute('aria-pressed',String(!n.hidden))};
+$('#fsBtn').onclick=()=>{try{const d=document.documentElement;if(!document.fullscreenElement){const p=d.requestFullscreen&&d.requestFullscreen();p&&p.catch&&p.catch(()=>{})}else document.exitFullscreen()}catch(e){}};
+
+function sparks(x,y){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const cs=['--butter','--sky','--peach','--sage','--lilac','--accent'];for(let i=0;i<22;i++){const s=document.createElement('span');s.className='spark';s.style.left=x+'px';s.style.top=y+'px';s.style.background='var('+cs[i%cs.length]+')';s.style.setProperty('--dx',(Math.random()*260-130)+'px');s.style.setProperty('--dy',(Math.random()*-220+60)+'px');document.body.appendChild(s);setTimeout(()=>s.remove(),1400)}}
+function cheerAt(el){const r=el.getBoundingClientRect();sparks(r.left+r.width/2,r.top+r.height/2)}
+
+/* tarjetas que giran */
+$$('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('open'));
+$$('#scenes .pill').forEach(p=>p.onclick=()=>{p.classList.toggle('bg-butter');if(p.classList.contains('bg-butter'))cheerAt(p)});
+$$('#countries .pill').forEach(p=>p.onclick=()=>{p.classList.toggle('bg-butter');if(p.classList.contains('bg-butter'))cheerAt(p)});
+
+/* Pedro = piedra */
+const m=$('#morph'),m2=$('#morph2');let mi=0;const pairs=[['Pedro','?'],['Petros','griego'],['Piedra','¡Roca!']];
+m.onclick=()=>{mi=(mi+1)%pairs.length;m.textContent=pairs[mi][0];m2.textContent=pairs[mi][1];if(mi===2)cheerAt(m)};
+let si=1;$('#stepBtn').onclick=function(){const st=$$('#steps .step');if(si<st.length){st[si].classList.remove('hide');si++;if(si===st.length)this.textContent='Volver a empezar'}else{st.forEach((s,i)=>s.classList.toggle('hide',i>0));si=1;this.textContent='Siguiente paso de la historia'}};
+
+/* tren */
+const wag=[['Catequesis · Anunciar','Contamos a todos quién es Jesús. ¡Este es tu vagón de hoy!'],['Eucaristía · Celebrar','Celebramos la misa y los sacramentos, como en la Última Cena.'],['Cáritas · Servir','Ayudamos a quien lo necesita: comida, ropa, compañía.'],['Jesús · La locomotora','Él guía el tren. Nos subimos con el bautismo y seguimos dentro rezando, aprendiendo y ayudando.']];
+$$('#train .wagon').forEach(w=>w.onclick=()=>{$$('#train .wagon').forEach(x=>x.classList.toggle('sel',x===w));const d=wag[+w.dataset.w];$('#trainInfo').innerHTML='<div><b>'+d[0]+'</b><span>'+d[1]+'</span></div>'});
+$$('.mark').forEach(b=>b.onclick=()=>b.classList.toggle('open'));
+
+/* Papa */
+$('#popeBtn').onclick=()=>{$('#popeHidden').hidden=true;$('#popeShown').hidden=false;cheerAt($('#popeBox'))};
+$$('.rung').forEach(r=>r.onclick=()=>r.classList.toggle('open'));
+
+/* comparación */
+$$('#compare .cq').forEach(q=>q.onclick=()=>q.parentElement.classList.toggle('open'));
+
+/* objetos de la iglesia */
+const S='fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"';
+const objs=[
+ ['Altar','La mesa donde el sacerdote celebra la misa.','¿Sobre qué mesa se celebra la misa?','<path d="M8 30h48M12 30v22M52 30v22M16 52h32"/><path d="M20 30V18M44 30V18"/><path d="M20 12c-2 2-2 4 0 6 2-2 2-4 0-6zM44 12c-2 2-2 4 0 6 2-2 2-4 0-6z"/>'],
+ ['Ambón','Desde aquí se lee la Palabra de Dios.','¿Desde dónde se lee la Biblia en misa?','<path d="M14 14l36 6v8L14 22z"/><path d="M32 26v22M20 54h24M24 48h16"/>'],
+ ['Sagrario','Aquí se guarda la Eucaristía: Jesús está presente.','¿Dónde se guarda la Eucaristía?','<path d="M16 26h32v28H16zM16 26l16-12 16 12"/><path d="M32 4v8M28 8h8"/><path d="M26 36h12v18H26"/>'],
+ ['Lámpara del sagrario','Si está encendida, nos dice que Jesús está en el sagrario.','¿Qué luz nos avisa que Jesús está en el sagrario?','<path d="M20 30h24l-4 16H24z"/><path d="M28 46v6h8v-6"/><path d="M32 14c-5 6-5 10 0 14 5-4 5-8 0-14z"/>'],
+ ['Pila bautismal','Aquí nos bautizan y entramos en la familia de Jesús.','¿Dónde nos bautizan?','<path d="M12 18h40c0 10-8 16-20 16S12 28 12 18z"/><path d="M24 34v18M40 34v18M20 54h24"/><path d="M20 24c4 2 8 2 12 0s8-2 12 0"/>'],
+ ['Agua bendita','Al entrar, mojamos los dedos y hacemos la señal de la cruz.','¿Con qué hacemos la señal de la cruz al entrar?','<path d="M18 28h28c0 10-6 16-14 16s-14-6-14-16z"/><path d="M32 44v10M24 54h16"/><path d="M32 6c-4 6-6 10-6 13a6 6 0 0012 0c0-3-2-7-6-13z"/>'],
+ ['Crucifijo','La cruz con Jesús: nos recuerda cuánto nos ama.','¿Qué nos recuerda cuánto nos ama Jesús?','<path d="M32 6v52M18 20h28"/><path d="M32 20v18M28 26l4-4 4 4"/>'],
+ ['Velas y cirio pascual','Las velas dan luz en la misa; el cirio pascual, la vela grande, celebra que Jesús resucitó.','¿Qué vela grande nos recuerda que Jesús resucitó?','<path d="M24 20h16v36H24z"/><path d="M32 4c-4 5-4 9 0 12 4-3 4-7 0-12z"/><path d="M32 28v12M27 33h10"/>'],
+ ['Confesionario','Aquí pedimos perdón a Dios y Él nos perdona.','¿Dónde pedimos perdón a Dios?','<path d="M10 20h44v36H10zM10 20l6-10h32l6 10"/><path d="M32 20v36"/><path d="M16 26c2 8 2 16 0 24M48 26c-2 8-2 16 0 24"/>'],
+ ['Cáliz y patena','El cáliz para el vino y la patena para el pan de la misa.','¿En qué se ponen el vino y el pan de la misa?','<path d="M18 8h20c0 12-4 18-10 18S18 20 18 8z"/><path d="M28 26v14M20 42h16"/><path d="M38 50h22c-2 4-6 6-11 6s-9-2-11-6z"/>'],
+ ['Campanas','Suenan para invitarnos a la misa.','¿Qué suena para invitarnos a la misa?','<path d="M32 8a14 14 0 0114 14v14l6 8H12l6-8V22A14 14 0 0132 8z"/><path d="M28 50a4 4 0 008 0"/>'],
+ ['Vidriera','Ventana de colores que cuenta historias de la Biblia.','¿Qué ventana de colores cuenta historias de la Biblia?','<path d="M16 58V24a16 16 0 0132 0v34z"/><path d="M32 8v50M16 30h32M16 44h32"/>'],
+ ['Misal','El libro con las oraciones de la misa que lee el sacerdote.','¿Qué libro usa el sacerdote para las oraciones de la misa?','<path d="M16 10h30a4 4 0 014 4v40H20a4 4 0 01-4-4z"/><path d="M33 20v20M25 28h16"/>'],
+ ['Campanillas','Suenan en el momento más importante de la misa.','¿Qué suena «tilín tilín» en el momento más importante de la misa?','<path d="M12 44a8 8 0 0116 0v4H12zM36 44a8 8 0 0116 0v4H36z"/><path d="M32 10v20M20 36l12-6 12 6"/><path d="M20 52v2M44 52v2"/>'],
+ ['Órgano, guitarra y percusión','Con la música y los instrumentos alabamos a Dios cantando.','¿Con qué hacemos música para alabar a Dios?','<path d="M14 54V24M22 54V14M30 54V20M38 54V10M46 54V18M54 54V26"/><path d="M10 56h48"/>'],
+ ['Cantoral','El libro con los cantos de la misa.','¿En qué libro están los cantos?','<path d="M14 10h32a4 4 0 014 4v42H18a4 4 0 01-4-4z"/><circle cx="29" cy="40" r="4"/><path d="M33 40V22l8 3"/>'],
+ ['Biblias y libros infantiles','Para conocer a Jesús leyendo su historia.','¿Qué libros nos cuentan la historia de Jesús?','<path d="M10 46h44v10H10zM14 34h36v12H14zM18 22h28v12H18z"/>'],
+ ['Banco con reclinatorio','Para sentarnos y para arrodillarnos a rezar.','¿Dónde nos sentamos y nos arrodillamos a rezar?','<path d="M10 20h36M10 20v34M46 20v16M10 36h36v18"/><path d="M46 46h10v8"/>'],
+ ['Imágenes de santos','Los santos son amigos de Jesús que nos dan ejemplo.','¿Quiénes son amigos de Jesús que nos dan ejemplo?','<circle cx="32" cy="18" r="6"/><circle cx="32" cy="18" r="11"/><path d="M24 50l3-22h10l3 22z"/><path d="M22 50h20v8H22z"/>'],
+ ['Custodia','Muestra la Eucaristía para adorar a Jesús.','¿Qué objeto con forma de sol muestra la Eucaristía?','<circle cx="32" cy="24" r="7"/><path d="M32 6v6M32 36v6M14 24h6M44 24h6M19 11l4 4M41 33l4 4M45 11l-4 4M23 33l-4 4"/><path d="M32 42v10M24 58h16l-4-6h-8z"/>'],
+ ['Incienso','Su humo sube al cielo como nuestras oraciones.','¿Qué humo sube al cielo como nuestras oraciones?','<path d="M22 34h20l-3 14H25z"/><path d="M20 34l12-14 12 14M32 20V8"/><path d="M26 12c0-3 3-3 3-6M38 14c0-3 3-3 3-6"/><path d="M32 48v8"/>'],
+ ['Vino y agua','Se usan en la misa: el vino se convierte en la Sangre de Cristo.','¿Qué dos líquidos se usan en la misa?','<path d="M10 22h14l-2 32H12z"/><path d="M24 26c4 0 4 10 0 10"/><path d="M38 22h14l-2 32H40z"/><path d="M52 26c4 0 4 10 0 10"/>'],
+ ['Bolsa para la colecta','Para compartir lo que tenemos con la Iglesia y los pobres.','¿Dónde ponemos lo que compartimos en la misa?','<path d="M6 20h52"/><path d="M20 20v18a12 12 0 0024 0V20"/>'],
+ ['Sacerdote','Celebra la misa y nos acompaña como pastor.','¿Quién celebra la misa?','<circle cx="32" cy="14" r="7"/><path d="M20 58l4-30h16l4 30z"/><path d="M32 28v30"/>'],
+ ['Monaguillos','Niños y niñas que ayudan al sacerdote en el altar. ¿Te animas a serlo?','¿Quiénes son los niños que ayudan en el altar?','<circle cx="22" cy="20" r="6"/><circle cx="42" cy="20" r="6"/><path d="M14 56l3-26h10l3 26zM34 56l3-26h10l3 26z"/>'],
+ ['Fieles','¡Todos nosotros! La familia que viene a rezar.','¿Cómo se llama a todas las personas que vienen a misa?','<circle cx="16" cy="22" r="5"/><circle cx="32" cy="16" r="6"/><circle cx="48" cy="30" r="4"/><path d="M10 56l2-26h8l2 26zM25 56l2-32h10l2 32zM44 56l1-18h6l1 18z"/>'],
+ ['¡Algún ratón!','El libro dice que a veces hay alguno… ¡shhh!','¿Qué visitante pequeñito a veces vive en la iglesia?','<ellipse cx="30" cy="40" rx="16" ry="10"/><circle cx="17" cy="29" r="5"/><path d="M46 42c8 0 10 8 4 12"/>']
+];
+const ob=$('#objects'), oinfo=$('#objInfo');
+objs.forEach((o,i)=>{const b=document.createElement('button');b.className='obj';b.dataset.i=i;b.innerHTML='<svg viewBox="0 0 64 64" '+S+' aria-hidden="true">'+o[3]+'</svg><span>'+o[0]+'</span>';ob.appendChild(b)});
+let mode='explore',target=-1,pts=0,tries=0,order=[];
+function newClue(){if(!order.length)order=objs.map((_,i)=>i).sort(()=>Math.random()-.5);target=order.pop();$$('.obj').forEach(x=>x.classList.remove('right','wrong','sel'));oinfo.innerHTML='<div><b>Pista</b><span>'+objs[target][2]+'</span></div>'}
+$$('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;$$('[data-mode]').forEach(x=>x.classList.toggle('on',x===b));$$('.obj').forEach(x=>x.classList.remove('right','wrong','sel'));const sc=$('#objScore');if(mode==='guess'){pts=0;tries=0;order=[];sc.hidden=false;sc.textContent='0 aciertos';newClue()}else{sc.hidden=true;oinfo.innerHTML='<div><b>Toca un objeto</b><span>Descubre para qué sirve.</span></div>'}});
+ob.addEventListener('click',e=>{const b=e.target.closest('.obj');if(!b)return;const i=+b.dataset.i;
+ if(mode==='explore'){$$('.obj').forEach(x=>x.classList.toggle('sel',x===b));oinfo.innerHTML='<div><b>'+objs[i][0]+'</b><span>'+objs[i][1]+'</span></div>';return}
+ if(i===target){b.classList.add('right');pts++;$('#objScore').textContent=pts+(pts===1?' acierto':' aciertos');cheerAt(b);oinfo.innerHTML='<div><b>¡Sí! '+objs[i][0]+'</b><span>'+objs[i][1]+'</span></div>';setTimeout(newClue,1800)}
+ else{b.classList.add('wrong');oinfo.innerHTML='<div><b>Ese es: '+objs[i][0]+'</b><span>Prueba otra vez. '+objs[target][2]+'</span></div>'}});
+
+/* crucigrama DISCÍPULOS */
+const cw=[['Confesamos la fe recibida de los apóstoles en el…','CREDO',3,[0]],['Llamamos Madre de Dios a la Virgen…','MARIA',3,[]],['Celebramos la Última Cena en la…','EUCARISTIA',6,[]],['Celebramos la fe y la amistad de Jesús en los…','SACRAMENTOS',2,[0]],['Formamos parte de la familia de Jesús en la…','IGLESIA',0,[]],['Intentamos amarnos y ayudarnos con los…','COMPAÑEROS',3,[0]],['Rezamos la oración que Jesús enseñó: el…','PADRENUESTRO',6,[]],['Vivimos la fe en Jesús con…','ALEGRIA',1,[]],['Somos enviados al mundo como…','HERMANOS',6,[0]],['Confiamos y queremos a…','JESUS',2,[]]];
+const maxK=Math.max(...cw.map(r=>r[2])), cols=maxK+1+Math.max(...cw.map(r=>r[1].length-r[2]-1));
+const grid=$('#cw'), clues=$('#clues'); grid.style.gridTemplateColumns='repeat('+cols+',auto)';
+const solved=new Set(); let sel=-1;
+cw.forEach((r,ri)=>{const off=maxK-r[2];for(let c=0;c<cols;c++){const k=c-off;const d=document.createElement('div');if(k>=0&&k<r[1].length){d.className='cell box'+(k===r[2]?' key':'');d.dataset.r=ri;d.dataset.k=k;if(k===r[2]||r[3].includes(k))d.textContent=r[1][k]}else d.className='cell';grid.appendChild(d)}
+ const b=document.createElement('button');b.className='cl';b.innerHTML='<span class="n">'+(ri+1)+'</span><span>'+r[0]+'</span>';b.onclick=()=>pick(ri);clues.appendChild(b)});
+function solve(ri,quiet){if(solved.has(ri))return;solved.add(ri);$$('.cell[data-r="'+ri+'"]').forEach((c,j)=>{setTimeout(()=>{c.textContent=cw[ri][1][+c.dataset.k];if(!quiet){c.classList.add('pop')}},quiet?0:j*60)});$$('.cl')[ri].classList.add('solved');if(solved.size===cw.length&&!quiet)setTimeout(()=>{cheerAt(grid)},700)}
+function pick(ri){if(sel===ri&&!solved.has(ri)){solve(ri);return}sel=ri;$$('.cl').forEach((b,i)=>b.classList.toggle('on',i===ri));$$('.cell').forEach(c=>c.classList.toggle('hot',c.dataset.r===String(ri)));}
+grid.addEventListener('click',e=>{const c=e.target.closest('.cell[data-r]');if(!c)return;const ri=+c.dataset.r;if(sel===ri)solve(ri);else pick(ri)});
+$('#cwAll').onclick=()=>{cw.forEach((_,i)=>solve(i,false))};
+const clHint=document.createElement('p');clHint.className='tap-hint';clHint.textContent='Toca una pista para marcarla y otra vez para ver la palabra. Las casillas amarillas forman: DISCÍPULOS.';clues.after(clHint);
+$('#commitForm').addEventListener('submit',e=>{e.preventDefault();const v=$('#commitIn').value.trim();if(!v){$('#commitOut').textContent='Escribe tu compromiso primero.';return}$('#commitOut').textContent='¡Compromiso: '+v+'!';cheerAt($('#commitOut'))});
+
+/* repaso V/F */
+const vf=[['El edificio de la iglesia es la casa de Dios.',true,'Sí: es el templo donde nos reunimos y donde está Jesús en el sagrario.'],['Dios solo está en la iglesia.',false,'Dios está en todas partes: en tu casa, en el colegio, en el parque.'],['Los niños no pueden entrar en la iglesia.',false,'¡Claro que pueden! Jesús dijo: «Dejen que los niños vengan a mí».'],['Las catedrales y las ermitas son iglesias.',true,'Sí: grandes o pequeñas, todas son iglesias.'],['La iglesia es el templo de los cristianos.',true,'Sí: es donde los cristianos nos reunimos a rezar y celebrar.'],['La iglesia es el lugar donde vivió Jesús.',false,'Jesús vivió en Nazaret, en Israel. La iglesia es donde lo encontramos hoy.'],['La Iglesia es la familia de los cristianos.',true,'Sí: todos los bautizados formamos la gran familia de Jesús.'],['El Papa es el sucesor de san Pedro.',true,'Sí: hoy es el Papa León XIV.'],['Los anglicanos siguen al Papa.',false,'Son hermanos cristianos, pero no siguen al Papa.']];
+const vfBox=$('#vf');let vfPts=0;
+vf.forEach((q,i)=>{const r=document.createElement('div');r.className='vfrow';r.innerHTML='<p>'+(i+1)+'. '+q[0]+'</p><button class="vbtn" data-a="1" aria-label="Verdadero">V</button><button class="vbtn" data-a="0" aria-label="Falso">F</button><span class="why" hidden></span>';
+ r.addEventListener('click',e=>{const b=e.target.closest('.vbtn');if(!b||r.dataset.done)return;r.dataset.done='1';const ok=(b.dataset.a==='1')===q[1];r.classList.add(ok?'ok':'no');const w=$('.why',r);w.hidden=false;w.textContent=(ok?'¡Correcto! ':'Era '+(q[1]?'verdadero':'falso')+'. ')+q[2];if(ok){vfPts++;cheerAt(b)}$('#vfScore').textContent=vfPts+' de '+vf.length;if($$('.vfrow[data-done]').length===vf.length)$('#vfScore').textContent+=vfPts===vf.length?' · ¡Perfecto!':' · ¡Muy bien!'});vfBox.appendChild(r)});
+$('#vfScore').textContent='0 de '+vf.length;
+$$('[data-tab]').forEach(b=>b.addEventListener('click',()=>{const g=b.dataset.group;$$('[data-tab][data-group="'+g+'"]').forEach(x=>{x.classList.toggle('on',x===b);$('#tab-'+x.dataset.tab).hidden=x!==b})}));
+
+/* elige y completa */
+$$('#fill .blank').forEach(bl=>bl.addEventListener('click',e=>{const o=e.target.closest('.opt');if(!o)return;
+ if(o.textContent===bl.dataset.ans){bl.outerHTML='<b class="filled">'+bl.dataset.ans+'</b>';const left=$$('#fill .blank').length;$('#fillCheer').textContent=left?'¡Bien! Sigue con la siguiente.':'¡Perfecto! Los cristianos se reúnen en la iglesia para rezar y celebrar la eucaristía.';if(!left)cheerAt($('#fill'))}
+ else{o.classList.add('wrong');$('#fillCheer').textContent=bl.dataset.why}}));
+
+/* carta a Jesús */
+$('#cartaBtn').onclick=()=>{$('#cartaText').textContent=$('#cartaIn').value.trim()||'Querido Jesús: gracias porque…';$('#cartaOut').hidden=false};
+
+/* ordena las letras */
+const WORD='IGLESIA', LET=['G','L','I','A','E','S','I'];let typed=[];
+function letras(){typed=[];const sl=$('#slots'),tl=$('#tiles');sl.className='slots';sl.innerHTML='';tl.innerHTML='';$('#letrasCheer').textContent='';
+ for(let i=0;i<WORD.length;i++){const s=document.createElement('div');s.className='slot';sl.appendChild(s)}
+ LET.forEach((l,i)=>{const t=document.createElement('button');t.className='tile';t.textContent=l;t.onclick=()=>{if(typed.length>=WORD.length)return;typed.push(l);t.classList.add('used');sl.children[typed.length-1].textContent=l;
+  if(typed.length===WORD.length){if(typed.join('')===WORD){sl.classList.add('win');$('#letrasCheer').textContent='¡IGLESIA! La familia de los cristianos y la casa de Dios.';cheerAt(sl)}else{$('#letrasCheer').textContent='Casi… toca «Empezar de nuevo» y prueba otra vez.'}}};tl.appendChild(t)})}
+$('#letrasReset').onclick=letras;letras();
+
+go(0);
+})();
+</script>
+
+</body></html>

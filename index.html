@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catequesis · Nuestras clases</title>
+<meta name="description" content="Clases de catequesis bilingües (español / English) para niños de 8 a 10 años: contenido y juegos con puntos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Caveat:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF1EC; --card:#FCFCF8; --ink:#2C3330; --soft:#5E6A64; --line:#D9E0D8;
+  --ama:#F2C94C; --ama-bg:#FBF3D6; --ama-ink:#7A5A00;
+  --azu:#6FA8DC; --azu-bg:#E3EEF8; --azu-ink:#1F4E79;
+  --ver:#7FB77E; --ver-bg:#E4F1E3; --ver-ink:#2E5E2D;
+  --vio:#A58BD1; --vio-bg:#EEE8F7; --vio-ink:#4B3478;
+  --peach:#F4A988; --peach-bg:#FCE9E0; --peach-ink:#8A3E1E;
+  --shadow:0 2px 0 rgba(0,0,0,.04),0 8px 24px rgba(44,51,48,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#1B201E; --card:#252B28; --ink:#EEF2EE; --soft:#A9B5AE; --line:#37403B;
+    --ama-bg:#3A3320; --ama-ink:#F2D27A; --azu-bg:#1F2E3B; --azu-ink:#A9CBEA;
+    --ver-bg:#22331F; --ver-ink:#A9D3A8; --vio-bg:#2D2540; --vio-ink:#CDBCEB;
+    --peach-bg:#3B2820; --peach-ink:#F6C0A8;
+  }
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;font-size:18px;line-height:1.5;-webkit-text-size-adjust:100%}
+html[data-lang="es"] .en{display:none} html[data-lang="en"] .es{display:none}
+.wrap{max-width:1080px;margin:0 auto;padding:24px 20px 56px}
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.hand{font-family:Caveat,cursive;font-size:28px;color:var(--soft);margin:0}
+h1{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:clamp(34px,6vw,54px);line-height:1.05;margin:2px 0 8px}
+.lead{max-width:640px;color:var(--soft);margin:0}
+.lang{display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;box-shadow:var(--shadow)}
+.lang button{font:inherit;font-weight:800;border:0;background:transparent;color:var(--soft);min-height:44px;min-width:92px;border-radius:999px;cursor:pointer}
+.lang button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 8px}
+.how div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.how b{font-family:"Baloo 2",sans-serif;font-size:20px;display:block}
+.how span{color:var(--soft);font-size:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 6px}
+.chip{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.month{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:22px;color:var(--soft);margin:28px 0 10px;display:flex;align-items:center;gap:12px}
+.month::after{content:"";flex:1;height:2px;background:var(--line);border-radius:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--shadow);transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.band{height:10px}
+[data-fam="ama"] .band{background:var(--ama)} [data-fam="azu"] .band{background:var(--azu)}
+[data-fam="ver"] .band{background:var(--ver)} [data-fam="vio"] .band{background:var(--vio)}
+[data-fam="peach"] .band{background:var(--peach)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.top{display:flex;align-items:center;gap:12px}
+.icon{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center}
+[data-fam="ama"] .icon{background:var(--ama-bg);color:var(--ama-ink)} [data-fam="azu"] .icon{background:var(--azu-bg);color:var(--azu-ink)}
+[data-fam="ver"] .icon{background:var(--ver-bg);color:var(--ver-ink)} [data-fam="vio"] .icon{background:var(--vio-bg);color:var(--vio-ink)}
+[data-fam="peach"] .icon{background:var(--peach-bg);color:var(--peach-ink)}
+.icon svg{width:34px;height:34px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.date{font-size:15px;font-weight:700;color:var(--soft)}
+.tema{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+[data-fam="ama"] .tema{color:var(--ama-ink)} [data-fam="azu"] .tema{color:var(--azu-ink)}
+[data-fam="ver"] .tema{color:var(--ver-ink)} [data-fam="vio"] .tema{color:var(--vio-ink)}
+[data-fam="peach"] .tema{color:var(--peach-ink)}
+h2{font-family:"Baloo 2",sans-serif;font-weight:700;font-size:26px;line-height:1.1;margin:0}
+.desc{margin:0;color:var(--soft);font-size:16.5px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.tag{font-size:14px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--bg);color:var(--ink)}
+.tag.q{background:var(--vio-bg);color:var(--vio-ink)}
+.go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:800;font-size:18px;text-decoration:none;margin-top:6px}
+.go svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.new{position:absolute;top:22px;right:16px;font-family:Caveat,cursive;font-weight:700;font-size:22px;color:var(--peach-ink);transform:rotate(-4deg)}
+.card[hidden],.month[hidden],.grid[hidden]{display:none}
+footer{margin-top:40px;color:var(--soft);font-size:15px;text-align:center}
+@media (max-width:720px){.how{grid-template-columns:1fr}.lang button{min-width:76px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <p class="hand"><span class="es">Nuestro camino de fe</span><span class="en">Our journey of faith</span></p>
+      <h1><span class="es">Clases de catequesis</span><span class="en">Catechesis classes</span></h1>
+      <p class="lead">
+        <span class="es">Aquí están todas las clases que hemos hecho. Entra a la que quieras, repasa el contenido y juega con las preguntas.</span>
+        <span class="en">Here are all the classes we have done. Open any of them, go over the lesson and play the quiz.</span>
+      </p>
+    </div>
+    <div class="lang" role="group" aria-label="Idioma / Language">
+      <button type="button" data-setlang="es" aria-pressed="true">Español</button>
+      <button type="button" data-setlang="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <section class="how" aria-label="Cómo funciona / How it works">
+    <div><b><span class="es">1 · Elige una clase</span><span class="en">1 · Pick a class</span></b><span class="es">Por fecha o por tema.</span><span class="en">By date or by topic.</span></div>
+    <div><b><span class="es">2 · Aprende</span><span class="en">2 · Learn</span></b><span class="es">Pasa las pantallas con ‹ › o deslizando el dedo.</span><span class="en">Move through the screens with ‹ › or by swiping.</span></div>
+    <div><b><span class="es">3 · Juega</span><span class="en">3 · Play</span></b><span class="es">Respondan las preguntas; en algunas clases escriben sus nombres y compiten por puntos.</span><span class="en">Answer the questions; in some classes you type in your names and compete for points.</span></div>
+  </section>
+
+  <nav class="filters" aria-label="Temas / Topics" id="filters"></nav>
+  <main id="list"></main>
+
+  <footer>
+    <span class="es">La mayoría de las clases funcionan en español y en inglés: usa el botón ES / EN dentro de la clase.</span>
+    <span class="en">Most classes work in Spanish and English: use the ES / EN button inside the class.</span>
+  </footer>
+</div>
+
+<script>
+const ICON={
+  iglesia:'<svg viewBox="0 0 40 40"><path d="M20 4v8M16 8h8"/><path d="M8 36V20l12-8 12 8v16"/><path d="M17 36v-8a3 3 0 0 1 6 0v8"/><path d="M4 36h32"/></svg>',
+  sacramentos:'<svg viewBox="0 0 40 40"><circle cx="20" cy="15" r="9"/><path d="M20 10v10M15 15h10"/><path d="M11 36l2-10h14l2 10z"/></svg>',
+  juegos:'<svg viewBox="0 0 40 40"><rect x="6" y="6" width="28" height="28" rx="6"/><circle cx="14" cy="14" r="1.8"/><circle cx="26" cy="14" r="1.8"/><circle cx="20" cy="20" r="1.8"/><circle cx="14" cy="26" r="1.8"/><circle cx="26" cy="26" r="1.8"/></svg>',
+  mandamientos:'<svg viewBox="0 0 40 40"><path d="M10 34V12a6 6 0 0 1 10 0 6 6 0 0 1 10 0v22z"/><path d="M20 12v22"/><path d="M13 18h4M13 23h4M13 28h4M23 18h4M23 23h4M23 28h4"/></svg>',
+  adviento:'<svg viewBox="0 0 40 40"><ellipse cx="20" cy="31" rx="15" ry="5"/><path d="M10 30V18M17 31V16M24 31V16M31 30V18"/><path d="M10 14c-1.5 1.5-1.5 3 0 3s1.5-1.5 0-3zM17 12c-1.5 1.5-1.5 3 0 3s1.5-1.5 0-3z"/></svg>',
+  navidad:'<svg viewBox="0 0 40 40"><path d="M20 3l2 5 5 .5-4 3.5 1.2 5L20 14.5 15.8 17l1.2-5-4-3.5 5-.5z"/><path d="M6 36l14-14 14 14"/><path d="M14 36v-5h12v5"/><path d="M4 36h32"/></svg>'
+};
+const ARROW='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+/* Más nueva primero. */
+const CLASES=[
+  {id:'navidad',tema:'navidad',fam:'peach',fecha:'2026-12-13',url:'navidad/',isNew:true,
+   t:['La Navidad: Dios se hace niño','Christmas: God becomes a child'],
+   d:['Por qué celebramos la Navidad, la noche en que nació Jesús, los pastores y los Reyes Magos. Al final, cada uno hace su tarjeta navideña.','Why we celebrate Christmas, the night Jesus was born, the shepherds and the Wise Men. At the end, everyone makes a Christmas card.'],
+   q:['Gran concurso','Big quiz']},
+  {id:'adviento',tema:'adviento',fam:'vio',fecha:'2026-12-06',url:'adviento/',
+   t:['Adviento: preparamos el camino','Advent: preparing the way'],
+   d:['Qué es el Adviento, cuánto dura, la corona y sus cuatro velas, los colores y quiénes nos ayudan a esperar a Jesús.','What Advent is, how long it lasts, the wreath and its four candles, the colours and who helps us wait for Jesus.'],
+   q:['Concurso de las velas','Candle quiz']},
+  {id:'mandamientos',tema:'mandamientos',fam:'ama',fecha:'2026-12-06',url:'mandamientos/',
+   t:['Repaso: los 10 mandamientos','Review: the 10 Commandments'],
+   d:['Los mandamientos con figuras: el triángulo (amar a Dios), el círculo (los que me protegen a mí) y el cuadrado (protegen a los demás), y el gran mandamiento de Jesús.','The commandments with shapes: the triangle (love God), the circle (the ones that protect me) and the square (they protect others), and Jesus’ great commandment.'],
+   q:['Concurso de las figuras','Shapes quiz']},
+  {id:'sacramentos',tema:'sacramentos',fam:'azu',fecha:'2026-11-15',url:'sacramentos/',
+   t:['Los 7 puntos de encuentro','The 7 meeting points'],
+   d:['Los siete sacramentos uno por uno, con sus colores: azul (iniciación), verde (curación) y amarillo (servicio). También los dones del Espíritu Santo.','The seven sacraments one by one, with their colours: blue (initiation), green (healing) and yellow (service). Also the gifts of the Holy Spirit.'],
+   q:['Juegos de cuaderno','Notebook games']},
+  {id:'sacramentos-juegos',tema:'sacramentos',fam:'azu',fecha:'2026-11-15',url:'sacramentos-juegos/',
+   t:['Los siete sacramentos: a jugar','The seven sacraments: let’s play'],
+   d:['Repasamos el Bautismo, la Reconciliación y la Comunión, y conocemos los otros cuatro sacramentos con juegos por turnos y marcador.','We review Baptism, Reconciliation and Communion, and discover the other four sacraments with turn-based games and a scoreboard.'],
+   q:['Concurso por turnos','Turn-based quiz']},
+  {id:'iglesia',tema:'iglesia',fam:'ver',fecha:'2026-10-11',url:'iglesia/',
+   t:['La Iglesia: la gran familia de Jesús','The Church: Jesus’ big family'],
+   d:['Qué es la Iglesia, por qué Jesús la fundó sobre Pedro, quién es el Papa, en qué nos parecemos y en qué no a los anglicanos, qué hay dentro de una iglesia y cómo ser discípulo de Jesús.','What the Church is, why Jesus built it on Peter, who the Pope is, how we are like and unlike Anglicans, what is inside a church and how to be a disciple of Jesus.'],
+   q:['¿Ya lo sabes?','Do you know it all?'],soloEs:true}
+];
+const TEMAS=[
+  ['todos',['Todas','All']],['iglesia',['La Iglesia','The Church']],['sacramentos',['Sacramentos','Sacraments']],
+  ['mandamientos',['Mandamientos','Commandments']],['adviento',['Adviento','Advent']],['navidad',['Navidad','Christmas']]
+];
+const MESES={es:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
+             en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+const DIAS={es:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],en:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']};
+const bi=a=>`<span class="es">${a[0]}</span><span class="en">${a[1]}</span>`;
+function fecha(iso){
+  const [y,m,d]=iso.split('-').map(Number), w=new Date(Date.UTC(y,m-1,d)).getUTCDay();
+  return bi([`${DIAS.es[w]} ${d} de ${MESES.es[m-1]}`,`${DIAS.en[w]} ${d} ${MESES.en[m-1]}`]);
+}
+function render(){
+  const byMonth={};
+  CLASES.forEach(c=>{(byMonth[c.fecha.slice(0,7)]=byMonth[c.fecha.slice(0,7)]||[]).push(c)});
+  document.getElementById('list').innerHTML=Object.keys(byMonth).sort().reverse().map(k=>{
+    const [y,m]=k.split('-').map(Number);
+    return `<h3 class="month" data-month="${k}">${bi([MESES.es[m-1][0].toUpperCase()+MESES.es[m-1].slice(1)+' '+y,MESES.en[m-1]+' '+y])}</h3>
+    <div class="grid" data-month="${k}">${byMonth[k].map(c=>`
+      <article class="card" data-fam="${c.fam}" data-tema="${c.tema}">
+        <div class="band"></div>
+        ${c.isNew?`<span class="new">${bi(['¡nueva!','new!'])}</span>`:''}
+        <div class="body">
+          <div class="top"><div class="icon" aria-hidden="true">${ICON[c.id==='sacramentos-juegos'?'juegos':c.tema]}</div>
+            <div><div class="tema">${bi(TEMAS.find(t=>t[0]===c.tema)[1])}</div><div class="date">${fecha(c.fecha)}</div></div></div>
+          <h2>${bi(c.t)}</h2>
+          <p class="desc">${bi(c.d)}</p>
+          <div class="tags"><span class="tag">${bi(['Contenido','Lesson'])}</span><span class="tag q">${bi(c.q)}</span>${c.soloEs?`<span class="tag">${bi(['Solo en español','Spanish only'])}</span>`:''}</div>
+          <a class="go" href="${c.url}">${bi(['Entrar','Open'])}${ARROW}</a>
+        </div>
+      </article>`).join('')}</div>`;
+  }).join('');
+  document.getElementById('filters').innerHTML=TEMAS.map(([id,n],i)=>
+    `<button type="button" class="chip" data-tema="${id}" aria-pressed="${i===0}">${bi(n)}</button>`).join('');
+}
+function filtrar(t){
+  document.querySelectorAll('.chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tema===t));
+  document.querySelectorAll('.card').forEach(c=>c.hidden=!(t==='todos'||c.dataset.tema===t));
+  document.querySelectorAll('.grid').forEach(g=>{
+    const empty=!g.querySelector('.card:not([hidden])');
+    g.hidden=empty; document.querySelector(`.month[data-month="${g.dataset.month}"]`).hidden=empty;
+  });
+}
+function setLang(l){
+  document.documentElement.dataset.lang=l; document.documentElement.lang=l;
+  document.querySelectorAll('[data-setlang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.setlang===l));
+  try{localStorage.setItem('cat-lang',l)}catch(e){}
+}
+render();
+document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)filtrar(b.dataset.tema)});
+document.querySelectorAll('[data-setlang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.setlang)));
+try{const l=localStorage.getItem('cat-lang');if(l==='en'||l==='es')setLang(l)}catch(e){}
+</script>
+</body>
+</html>

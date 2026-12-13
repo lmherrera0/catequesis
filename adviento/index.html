@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="es" data-lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Adviento: preparamos el camino</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&family=Caveat:wght@500;700&display=swap">
+<style>
+/* VOICE: tierno, alegre y tranquilo, como la clase de los sacramentos.
+   IDEA: la corona de Adviento sobre la mesa de la clase; cada pantalla enciende un poco más de luz.
+   PICTURE: una corona dibujada a mano con velas que se encienden al tocarlas.
+   COLOUR+TYPE: mismos fondos suaves y manchas orgánicas; morado = espera, rosa = alegría, verde = vida, dorado = Jesús. Baloo 2 + Nunito + Caveat.
+   LAYOUT: diapositivas a pantalla completa para el iPad, barra de navegación abajo, hoja de cuaderno para los juegos. */
+:root{
+  --bg:#EDF1EC; --surface:#FCFCF8; --ink:#22323B; --soft:#56656D; --line:#D4DCD2;
+  --vio:#DCD5EC; --vio-d:#5B3F8C; --ros:#F5D5DF; --ros-d:#9C3560; --ver:#CDE2C3; --ver-d:#33693D;
+  --oro:#F4E1A1; --oro-d:#7A5C0C; --peach:#F4D4C3; --peach-d:#9A4A2E;
+  --c-vio:#7E5BB5; --c-ros:#E58FAE; --c-wht:#FFFDF3; --leaf:#4F8A57; --leaf2:#3A6E44; --berry:#C2453F;
+  --accent:#5B3F8C; --accent-ink:#FFFFFF; --rule:#C9D7E3; --margin:#E8A7A0; --good:#2D7A4C; --shadow:rgba(34,50,59,.10);
+  --f-disp:'Baloo 2','Trebuchet MS',Verdana,sans-serif; --f-body:'Nunito',Verdana,'Segoe UI',sans-serif; --f-hand:'Caveat','Comic Sans MS',cursive;
+  --t-h2:clamp(1.9rem,4vw,3.3rem); --t-h3:clamp(1.2rem,2vw,1.7rem);
+  --t-body:clamp(1.05rem,1.55vw,1.38rem); --t-small:clamp(.92rem,1.12vw,1.06rem); --t-hand:clamp(1.5rem,2.6vw,2.2rem); --r:24px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1A2126; --surface:#232C32; --ink:#EEF2EC; --soft:#B3BFC5; --line:#36434A;
+  --vio:#413B58; --vio-d:#CDBFF0; --ros:#5A3442; --ros-d:#F4B3C9; --ver:#2E4B33; --ver-d:#A8D4A0;
+  --oro:#5A4C1F; --oro-d:#EBD48A; --peach:#57392D; --peach-d:#F2B49C;
+  --accent:#CDBFF0; --accent-ink:#1E1630; --rule:#34465A; --margin:#7A4A47; --good:#86D19F; --shadow:rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1A2126; --surface:#232C32; --ink:#EEF2EC; --soft:#B3BFC5; --line:#36434A;
+  --vio:#413B58; --vio-d:#CDBFF0; --ros:#5A3442; --ros-d:#F4B3C9; --ver:#2E4B33; --ver-d:#A8D4A0;
+  --oro:#5A4C1F; --oro-d:#EBD48A; --peach:#57392D; --peach-d:#F2B49C;
+  --accent:#CDBFF0; --accent-ink:#1E1630; --rule:#34465A; --margin:#7A4A47; --good:#86D19F; --shadow:rgba(0,0,0,.35); color-scheme:dark}
+html[data-lang="es"] .en,html[data-lang="en"] .es{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:var(--t-body);line-height:1.45;overflow:hidden}
+*{box-sizing:border-box;min-width:0}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--f-disp);font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+p{margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.app{height:100%;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.stage{position:relative;flex:1;min-height:0;overflow:hidden}
+.slide{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:clamp(18px,3.4vw,52px) clamp(16px,5vw,84px) clamp(22px,3vw,40px);display:flex;flex-direction:column;opacity:0;visibility:hidden;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease,visibility 0s .5s;z-index:1}
+.slide.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .5s ease}
+.stage::before{content:"";position:absolute;width:min(46vw,620px);aspect-ratio:1;right:-12vw;top:-16vw;border-radius:58% 42% 52% 48%/46% 54% 46% 54%;background:var(--tint,var(--vio));opacity:.55;pointer-events:none;transition:background .6s}
+.stage::after{content:"";position:absolute;width:min(30vw,380px);aspect-ratio:1.2;left:-10vw;bottom:-14vw;border-radius:42% 58% 46% 54%/56% 44% 56% 44%;background:var(--tint,var(--vio));opacity:.35;pointer-events:none;transition:background .6s}
+.stage[data-fam="v"],.slide[data-fam="v"]{--tint:var(--vio);--famd:var(--vio-d)}
+.stage[data-fam="r"],.slide[data-fam="r"]{--tint:var(--ros);--famd:var(--ros-d)}
+.stage[data-fam="g"],.slide[data-fam="g"]{--tint:var(--ver);--famd:var(--ver-d)}
+.stage[data-fam="o"],.slide[data-fam="o"]{--tint:var(--oro);--famd:var(--oro-d)}
+.inner{position:relative;z-index:1;width:100%;max-width:1360px;margin-inline:auto;display:flex;flex-direction:column;gap:clamp(12px,2vw,24px);flex:1}
+.top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:.45em;border-radius:999px;padding:.28em .95em;font-weight:800;font-size:var(--t-small);background:var(--surface);box-shadow:0 2px 8px var(--shadow)}
+.pill.fam{background:var(--tint);color:var(--famd);box-shadow:none}
+.pill.time{background:transparent;box-shadow:inset 0 0 0 2px var(--line);color:var(--soft)}
+.h2{font-size:var(--t-h2)}
+.lead{color:var(--soft);max-width:62ch}
+.hint{font-size:var(--t-small);color:var(--soft);font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,22px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,20px)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:780px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border-radius:var(--r);padding:clamp(16px,2.2vw,26px);box-shadow:0 6px 22px var(--shadow);display:flex;flex-direction:column;gap:8px}
+.card.t{background:var(--tint)}
+.card h3{font-size:var(--t-h3)}
+.say{font-family:var(--f-disp);font-weight:600;font-size:clamp(1.25rem,2.4vw,1.9rem);line-height:1.25;background:var(--surface);border-radius:28px 28px 28px 8px;padding:.6em 1em;box-shadow:0 6px 22px var(--shadow);align-self:flex-start;border:2px solid var(--ink)}
+.quote{font-family:var(--f-hand);font-size:var(--t-hand);line-height:1.15;color:var(--famd)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;border:0;border-radius:999px;padding:.6em 1.25em;font-weight:800;background:var(--accent);color:var(--accent-ink);min-height:50px}
+.btn.soft{background:var(--surface);color:var(--ink);box-shadow:0 3px 12px var(--shadow)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+@media (max-width:820px){.split{grid-template-columns:minmax(0,1fr)}}
+.rv{border:0;border-radius:20px;padding:16px 18px;text-align:left;display:flex;flex-direction:column;gap:6px;background:var(--surface);box-shadow:0 4px 14px var(--shadow);min-height:110px;transition:transform .2s,background .3s}
+.rv:active{transform:scale(.98)}
+.rv .h{font-family:var(--f-disp);font-weight:700;font-size:var(--t-h3);display:flex;align-items:center;gap:10px}
+.rv .h i{font-style:normal;width:40px;height:40px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--famd);font-size:1.1rem}
+.rv .b{display:none;font-size:var(--t-small);font-weight:600}
+.rv .k{font-size:var(--t-small);color:var(--soft);font-weight:700}
+.rv.open{background:var(--tint)}.rv.open .b{display:block}.rv.open .k{display:none}
+.rv.open .h i{background:var(--surface)}
+</style>
+
+<div class="app">
+<main class="stage" id="stage">
+
+<!-- 0 PORTADA -->
+<style>
+.cover .inner{justify-content:center}
+.hero{font-size:clamp(2.4rem,5.4vw,5rem);max-width:16ch}
+.hero em{font-style:normal;color:var(--accent);display:block}
+.wreath{width:100%;max-width:640px;margin-inline:auto;display:block;overflow:visible}
+.wreath .cand{cursor:pointer}
+.wreath .flame,.wreath .glow{opacity:0;transform-box:fill-box;transform-origin:50% 100%;transition:opacity .5s}
+.wreath .lit .flame{opacity:1;animation:flick 2.4s ease-in-out infinite}
+.wreath .lit .glow{opacity:.55}
+@keyframes flick{0%,100%{transform:scale(1) rotate(-1deg)}50%{transform:scale(1.06,.95) rotate(2deg)}}
+.wreath .opt{stroke-dasharray:6 5}
+.stones{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.stones{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.stone{border:0;border-radius:52% 48% 46% 54%/56% 46% 54% 44%;aspect-ratio:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:8px;box-shadow:0 6px 18px var(--shadow);text-align:center;transition:transform .25s}
+.stone:hover{transform:translateY(-4px) rotate(-2deg)}
+.stone b{font-family:var(--f-disp);font-size:clamp(.85rem,1.3vw,1.15rem);line-height:1.05}
+.stone small{font-weight:800;font-size:clamp(.72rem,.95vw,.88rem);opacity:.8}
+.s-v{background:var(--vio);color:var(--vio-d)}.s-r{background:var(--ros);color:var(--ros-d)}.s-g{background:var(--ver);color:var(--ver-d)}.s-o{background:var(--oro);color:var(--oro-d)}
+.seg{display:inline-flex;background:var(--surface);box-shadow:0 3px 12px var(--shadow);border-radius:999px;padding:3px;gap:2px}
+.segb{border:0;background:transparent;border-radius:999px;padding:.4em 1.1em;font-weight:800;min-height:44px}
+.segb.on{background:var(--accent);color:var(--accent-ink)}
+.today{font-family:var(--f-hand);font-size:var(--t-hand);color:var(--famd);line-height:1.1}
+</style>
+<section class="slide cover" data-fam="v" data-t-es="Inicio" data-t-en="Start" data-note-es="Clase de unos 75 minutos. Toca una piedra para saltar a una parte. La corona de la portada se enciende sola según la semana de Adviento en que estemos. Materiales: cuaderno y lápices morado, rosado, verde y amarillo." data-note-en="About a 75-minute class. Tap a stone to jump to a part. The cover wreath lights itself according to the current week of Advent. Materials: notebook and purple, pink, green and yellow pencils.">
+ <div class="inner">
+  <div class="row" style="justify-content:space-between">
+   <span class="pill"><span class="es">Catequesis · Tiempo de Adviento</span><span class="en">Catechesis · The season of Advent</span></span>
+   <div class="seg" role="group" aria-label="Idioma / Language"><button class="segb" data-setlang="es">Español</button><button class="segb" data-setlang="en">English</button></div>
+  </div>
+  <div class="split">
+   <div style="display:flex;flex-direction:column;gap:16px">
+    <h1 class="hero"><span class="es">Adviento <em>¡Preparamos el camino a Jesús!</em></span><span class="en">Advent <em>We prepare the way for Jesus!</em></span></h1>
+    <p class="today" id="todayLine"></p>
+   </div>
+   <svg class="wreath" data-wreath="cover" viewBox="0 0 420 300" role="img" aria-label="Corona de Adviento / Advent wreath"></svg>
+  </div>
+  <div class="stones">
+   <button class="stone s-v" data-go="1"><b><span class="es">¿Qué es?</span><span class="en">What is it?</span></b><small>8 min</small></button>
+   <button class="stone s-v" data-go="5"><b><span class="es">Domingo a domingo</span><span class="en">Sunday by Sunday</span></b><small>12 min</small></button>
+   <button class="stone s-g" data-go="4"><b><span class="es">La corona</span><span class="en">The wreath</span></b><small>8 min</small></button>
+   <button class="stone s-r" data-go="6"><b><span class="es">Amigos del Adviento</span><span class="en">Advent friends</span></b><small>10 min</small></button>
+   <button class="stone s-o" data-go="7"><b><span class="es">Examen</span><span class="en">Quiz</span></b><small>30 min</small></button>
+   <button class="stone s-o" data-go="11"><b><span class="es">Oración</span><span class="en">Prayer</span></b><small>5 min</small></button>
+  </div>
+ </div>
+</section>
+
+<!-- 1 QUÉ ES -->
+<style>
+.bigword{font-family:var(--f-disp);font-weight:800;font-size:clamp(3rem,9vw,7.5rem);line-height:.9;color:var(--famd)}
+.eq{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--f-disp);font-weight:700;font-size:var(--t-h3)}
+.eq .arrow{color:var(--soft)}
+</style>
+<section class="slide" data-fam="v" data-t-es="¿Qué es el Adviento?" data-t-en="What is Advent?" data-note-es="Empieza con la pregunta del globo: deja que cuenten cómo se preparan cuando viene la abuela, un primo o un amigo (limpiar, cocinar, esperar en la ventana). Luego toca la palabra. Idea clave: Adviento = esperar con alegría y preparar el corazón. Con el Adviento de 2026 empieza el ciclo B de lecturas de los domingos, en el que se lee sobre todo el evangelio de san Marcos." data-note-en="Start with the speech-bubble question: let them share how they get ready when grandma, a cousin or a friend comes to visit. Then tap the word. Key idea: Advent = waiting with joy and preparing our hearts. Advent 2026 begins Year B of the Sunday readings, which come mostly from the Gospel of Mark.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">1 · ¿Qué es?</span><span class="en">1 · What is it?</span></span><span class="pill time">8 min</span></div>
+  <p class="say"><span class="es">Cuando va a llegar a tu casa alguien muy especial… ¿qué hacen para prepararse?</span><span class="en">When someone very special is coming to your home… what do you do to get ready?</span></p>
+  <div class="grid2">
+   <button class="rv" data-fam="v">
+    <span class="bigword">adventus</span>
+    <span class="k"><span class="es">Es latín. Toca para saber qué significa.</span><span class="en">It's Latin. Tap to find out what it means.</span></span>
+    <span class="b"><span class="eq"><span>adventus</span><span class="arrow">→</span><span class="es">llegada · venida</span><span class="en">arrival · coming</span></span></span>
+   </button>
+   <div class="card t">
+    <h3><span class="es">El Adviento es…</span><span class="en">Advent is…</span></h3>
+    <p><span class="es">el tiempo en que la Iglesia <b>espera con alegría</b> a Jesús y <b>prepara el corazón</b> para la Navidad.</span><span class="en">the time when the Church <b>waits with joy</b> for Jesus and <b>gets our hearts ready</b> for Christmas.</span></p>
+    <p class="hint"><span class="es">Con el Adviento empieza un año nuevo para la Iglesia: el año litúrgico.</span><span class="en">Advent begins a new year for the Church: the liturgical year.</span></p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 TRES VENIDAS -->
+<section class="slide" data-fam="v" data-t-es="Jesús viene" data-t-en="Jesus comes" data-note-es="San Bernardo enseñaba que Jesús viene tres veces. Toca cada tarjeta. Pregunta: «¿Dónde viene Jesús a nosotros hoy?» (en la Misa y la Comunión, cuando leemos la Biblia, en las personas que necesitan ayuda)." data-note-en="Saint Bernard taught that Jesus comes three times. Tap each card. Ask: 'Where does Jesus come to us today?' (at Mass and Holy Communion, when we read the Bible, in people who need help).">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">2 · Jesús viene</span><span class="en">2 · Jesus comes</span></span><span class="pill time">6 min</span></div>
+  <h2 class="h2"><span class="es">En Adviento recordamos que Jesús viene… ¡tres veces!</span><span class="en">In Advent we remember that Jesus comes… three times!</span></h2>
+  <div class="grid3">
+   <button class="rv"><span class="h"><i>1</i><span class="es">Ayer</span><span class="en">Yesterday</span></span><span class="k"><span class="es">Toca para descubrir</span><span class="en">Tap to discover</span></span><span class="b"><span class="es">Nació como un bebé en <b>Belén</b>, hijo de la Virgen María. Lo celebramos en Navidad.</span><span class="en">He was born as a baby in <b>Bethlehem</b>, son of the Virgin Mary. We celebrate it at Christmas.</span></span></button>
+   <button class="rv"><span class="h"><i>2</i><span class="es">Hoy</span><span class="en">Today</span></span><span class="k"><span class="es">Toca para descubrir</span><span class="en">Tap to discover</span></span><span class="b"><span class="es">Viene a <b>nuestro corazón</b>: en la Misa y la Comunión, en su Palabra y en las personas que necesitan ayuda.</span><span class="en">He comes into <b>our hearts</b>: at Mass and in Holy Communion, in his Word, and in people who need help.</span></span></button>
+   <button class="rv"><span class="h"><i>3</i><span class="es">Al final</span><span class="en">At the end</span></span><span class="k"><span class="es">Toca para descubrir</span><span class="en">Tap to discover</span></span><span class="b"><span class="es">Vendrá <b>con gloria</b> al final de los tiempos. Lo esperamos con alegría, no con miedo.</span><span class="en">He will come <b>in glory</b> at the end of time. We wait for him with joy, not with fear.</span></span></button>
+  </div>
+  <p class="quote"><span class="es">«¡Ven, Señor Jesús!» (Apocalipsis 22, 20)</span><span class="en">"Come, Lord Jesus!" (Revelation 22:20)</span></p>
+ </div>
+</section>
+
+<!-- 4 COLORES -->
+<style>
+.sw{border-radius:var(--r);padding:clamp(16px,2.2vw,24px);display:flex;flex-direction:column;gap:8px;min-height:190px}
+.sw .dot{width:56px;height:56px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 3px 10px var(--shadow)}
+.sw h3{font-size:var(--t-h3)}
+</style>
+<section class="slide" data-fam="r" data-t-es="Los colores" data-t-en="The colours" data-note-es="Pide que se fijen el domingo en el color de la ropa del sacerdote. «Gaudete» es latín: «¡Alégrense!». Viene de la antífona de entrada del tercer domingo (Filipenses 4, 4). Dato extra: en los domingos de Adviento no se canta el Gloria; lo guardamos para cantarlo con fuerza en Navidad." data-note-en="Ask them to notice the colour of the priest's vestments on Sunday. 'Gaudete' is Latin for 'Rejoice!'. It comes from the entrance antiphon of the Third Sunday (Philippians 4:4). Extra fact: the Gloria is not sung on Sundays of Advent; we save it to sing loudly at Christmas.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">3 · Los colores</span><span class="en">3 · The colours</span></span><span class="pill time">5 min</span></div>
+  <h2 class="h2"><span class="es">¿De qué color se viste la Iglesia?</span><span class="en">What colour does the Church wear?</span></h2>
+  <div class="grid3">
+   <div class="sw" style="background:var(--vio);color:var(--vio-d)"><span class="dot" style="background:var(--c-vio)"></span><h3><span class="es">Morado</span><span class="en">Purple (violet)</span></h3><p style="color:var(--ink)"><span class="es">Espera y preparación. Es tiempo de ordenar el corazón y pedir perdón.</span><span class="en">Waiting and preparing. A time to tidy up our hearts and say sorry.</span></p></div>
+   <div class="sw" style="background:var(--ros);color:var(--ros-d)"><span class="dot" style="background:var(--c-ros)"></span><h3><span class="es">Rosado · 3.<sup>er</sup> domingo</span><span class="en">Rose · 3rd Sunday</span></h3><p style="color:var(--ink)"><span class="es">Domingo de <b>Gaudete</b>: «¡Alégrense!». ¡Ya falta poco para Navidad!</span><span class="en"><b>Gaudete</b> Sunday: "Rejoice!". Christmas is nearly here!</span></p></div>
+   <div class="sw" style="background:var(--oro);color:var(--oro-d)"><span class="dot" style="background:var(--c-wht)"></span><h3><span class="es">Blanco y dorado</span><span class="en">White and gold</span></h3><p style="color:var(--ink)"><span class="es">¡Navidad! La fiesta grande: Jesús ha nacido.</span><span class="en">Christmas! The great feast: Jesus is born.</span></p></div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 LA CORONA -->
+<section class="slide" data-fam="g" data-t-es="La corona" data-t-en="The wreath" data-note-es="Toca cada tarjeta y señala la parte en el dibujo. La vela blanca del centro es opcional (por eso está punteada): muchas familias la ponen y la encienden en Navidad. La corona moderna nació en Alemania en el siglo XIX y los católicos la adoptaron en el siglo XX. El encendido de las velas recuerda las etapas de la historia de la salvación antes de Cristo, y la luz que crece es Jesús, «Sol de justicia» (Directorio sobre la piedad popular y la liturgia, n. 98). En el libro, la pregunta 109 (p. 160, sacramentales) nombra las velas como signos sagrados del año litúrgico." data-note-en="Tap each card and point to that part of the drawing. The white candle in the middle is optional (that's why it's dotted): many families add it and light it at Christmas. The modern wreath began in Germany in the 19th century and Catholics took it up in the 20th. Lighting the candles one by one recalls the stages of salvation history before Christ, and the growing light is Jesus, the "Sun of justice" (Directory on Popular Piety and the Liturgy, no. 98). In the book, question 109 (p. 160, sacramentals) names candles as sacred signs of the liturgical year.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">4 · La corona de Adviento</span><span class="en">4 · The Advent wreath</span></span><span class="pill time">8 min</span></div>
+  <div class="split">
+   <svg class="wreath" data-wreath="parts" viewBox="0 0 420 300" role="img" aria-label="Corona de Adviento / Advent wreath"></svg>
+   <div class="grid2">
+    <button class="rv"><span class="h"><i>◯</i><span class="es">El círculo</span><span class="en">The circle</span></span><span class="k"><span class="es">¿Qué significa?</span><span class="en">What does it mean?</span></span><span class="b"><span class="es">No tiene principio ni fin, como el <b>amor de Dios</b>, que dura para siempre.</span><span class="en">It has no beginning and no end, like <b>God's love</b>, which lasts for ever.</span></span></button>
+    <button class="rv"><span class="h"><i>♣</i><span class="es">Ramas verdes</span><span class="en">Green branches</span></span><span class="k"><span class="es">¿Qué significa?</span><span class="en">What does it mean?</span></span><span class="b"><span class="es">Siguen verdes en invierno: son la <b>vida</b> y la <b>esperanza</b> que Jesús nos trae.</span><span class="en">They stay green in winter: they are the <b>life</b> and <b>hope</b> Jesus brings us.</span></span></button>
+    <button class="rv"><span class="h"><i>4</i><span class="es">Cuatro velas</span><span class="en">Four candles</span></span><span class="k"><span class="es">¿Qué significa?</span><span class="en">What does it mean?</span></span><span class="b"><span class="es">Una por cada <b>domingo</b> de Adviento: tres moradas y una rosada. ¡Y cada una tiene su propio significado! Lo descubrimos domingo a domingo en el calendario.</span><span class="en">One for each <b>Sunday</b> of Advent: three purple and one pink. And each one has its own meaning! We discover it Sunday by Sunday on the calendar.</span></span></button>
+    <button class="rv"><span class="h"><i>✦</i><span class="es">La luz que crece</span><span class="en">The growing light</span></span><span class="k"><span class="es">¿Qué significa?</span><span class="en">What does it mean?</span></span><span class="b"><span class="es">Cada semana hay más luz porque se acerca Jesús, que dijo: «Yo soy la luz del mundo» (Juan 8, 12).</span><span class="en">Each week there is more light because Jesus is coming closer. He said: "I am the light of the world" (John 8:12).</span></span></button>
+   </div>
+  </div>
+  <div class="row"><button class="btn" data-go="5"><span class="es">Ver domingo a domingo →</span><span class="en">See it Sunday by Sunday →</span></button></div>
+ </div>
+</section>
+
+<!-- 3 CUÁNTO DURA -->
+<style>
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.cal .dh{font-weight:800;font-size:var(--t-small);color:var(--soft);text-align:center}
+.cal .d{border:0;padding:0;border-radius:14px;min-height:clamp(40px,5.6vw,66px);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:var(--f-disp);font-weight:700;font-size:clamp(.95rem,1.6vw,1.35rem);background:var(--surface);position:relative;line-height:1;color:inherit}
+.cal .d small{font-family:var(--f-body);font-size:clamp(.6rem,.9vw,.78rem);font-weight:800;opacity:.85}
+.cal .d.w1,.cal .d.w2,.cal .d.w4{background:var(--vio);color:var(--vio-d)}
+.cal .d.w3{background:var(--ros);color:var(--ros-d)}
+.cal .d.sun{box-shadow:inset 0 0 0 3px currentColor}
+.cal .d.xmas{background:var(--oro);color:var(--oro-d);box-shadow:inset 0 0 0 3px currentColor}
+.cal button.d{cursor:pointer;transition:transform .2s}
+.cal button.d:hover{transform:translateY(-2px)}
+.cal button.d.sel{outline:4px solid var(--accent);outline-offset:2px;z-index:2}
+.cal .d.now::before{content:"";position:absolute;left:6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--ink)}
+.cal .d.fe::after{content:"♥";position:absolute;top:2px;right:5px;font-size:clamp(.9rem,1.4vw,1.2rem);color:var(--berry)}
+.stat{flex:none;font-family:var(--f-disp);font-weight:800;font-size:clamp(2.2rem,4.6vw,3.6rem);line-height:1;color:var(--famd)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:var(--t-small);font-weight:700}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:16px;height:16px;border-radius:5px;display:inline-block;font-style:normal;line-height:16px;text-align:center}
+.info{display:flex;flex-direction:column;gap:10px}
+.info .wreath{max-width:300px;margin:0 auto}
+.info h3{font-size:var(--t-h3);color:var(--famd)}
+.info .kick{font-weight:800;font-size:var(--t-small);color:var(--soft)}
+.info p{font-size:var(--t-small);font-weight:600}
+.info .act{font-weight:800;background:var(--surface);border-radius:12px;padding:6px 10px;font-size:var(--t-small)}
+.info .story{display:flex;flex-direction:column;gap:6px}
+.info.feast{background:var(--ros)}.info.feast h3{color:var(--ros-d)}.info.xm{background:var(--oro)}.info.xm h3{color:var(--oro-d)}
+</style>
+<section class="slide" data-fam="v" data-t-es="Domingo a domingo" data-t-en="Sunday by Sunday" data-note-es="Cada fila del calendario es una semana de Adviento y empieza en domingo. Toca un domingo: se encienden en la corona las velas de ese día y aparece el significado de la vela nueva (el domingo 3 se encienden tres velas, como en la iglesia). Toca un corazón rojo para contar la fiesta de la Virgen: 8 de diciembre (Inmaculada Concepción) y 12 de diciembre (Virgen de Guadalupe). El 8 de diciembre no es fiesta de precepto en Inglaterra y Gales, pero sí en Perú y otros países. La cuarta semana puede ser muy corta: en 2026 va solo del domingo 20 al jueves 24." data-note-en="Each calendar row is one week of Advent and begins on a Sunday. Tap a Sunday: that day's candles light up on the wreath and the meaning of the new candle appears (on Sunday 3 three candles are lit, as in church). Tap a red heart to tell the story of Our Lady's feast: 8 December (Immaculate Conception) and 12 December (Our Lady of Guadalupe). 8 December is not a holy day of obligation in England & Wales, but it is in Peru and other countries. The fourth week can be very short: in 2026 it only runs from Sunday 20 to Thursday 24.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">5 · Domingo a domingo</span><span class="en">5 · Sunday by Sunday</span></span><span class="pill time">12 min</span></div>
+  <div class="split" style="align-items:end">
+    <h2 class="h2"><span class="es">Cuatro domingos, cuatro velas</span><span class="en">Four Sundays, four candles</span></h2>
+    <div class="row" style="gap:16px;flex-wrap:nowrap">
+     <span class="stat" id="advDays">–</span>
+     <p style="font-size:var(--t-small)"><b><span class="es">días de Adviento</span><span class="en">days of Advent</span></b> <span id="advYear"></span>. <span class="es">Empieza el domingo más cercano al 30 de noviembre y termina la noche del 24 de diciembre.</span><span class="en">It begins on the Sunday closest to 30 November and ends on the evening of 24 December.</span> <span id="toGo"></span></p>
+    </div>
+  </div>
+  <div class="split" style="align-items:start">
+   <div style="display:flex;flex-direction:column;gap:12px">
+    <div class="card"><div class="cal" id="cal"></div></div>
+    <div class="legend">
+     <span><i style="background:var(--vio)"></i><span class="es">Semanas moradas</span><span class="en">Purple weeks</span></span>
+     <span><i style="background:var(--ros)"></i><span class="es">Semana rosada</span><span class="en">Pink week</span></span>
+     <span><i style="background:var(--oro)"></i><span class="es">Navidad</span><span class="en">Christmas</span></span>
+     <span><i style="color:var(--berry)">♥</i><span class="es">Fiesta de la Virgen</span><span class="en">Feast of Our Lady</span></span>
+     <span><i style="background:var(--ink);border-radius:50%;width:10px;height:10px"></i><span class="es">Hoy</span><span class="en">Today</span></span>
+    </div>
+    <p class="hint"><span class="es">👆 Toca un domingo, un corazón o la Navidad.</span><span class="en">👆 Tap a Sunday, a heart or Christmas Day.</span></p>
+   </div>
+   <div class="card t info" id="calInfo" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 AMIGOS DEL ADVIENTO -->
+<section class="slide" data-fam="r" data-t-es="Amigos del Adviento" data-t-en="Advent friends" data-note-es="Antes de tocar, lee la pista y pregunta quién creen que es. Para las familias latinoamericanas, el 12 de diciembre (Guadalupe) es una buena ocasión para contar la historia de san Juan Diego. Este año (ciclo B) el evangelio del 4.º domingo es la Anunciación (Lucas 1, 26-38): María es la protagonista. En el libro, la p. 150 (pregunta 100) tiene un dibujo de la Visitación (Lucas 1, 39-56). Y el 6 de diciembre es San Nicolás: la adivinanza de la p. 113 (pregunta 69) habla de él." data-note-en="Before tapping, read the clue and ask who they think it is. For Latin American families, 12 December (Guadalupe) is a good moment to tell the story of Saint Juan Diego. This year (Year B) the Gospel of the 4th Sunday is the Annunciation (Luke 1:26-38): Mary takes centre stage. In the book, p. 150 (question 100) has a drawing of the Visitation (Luke 1:39-56). And 6 December is Saint Nicholas: the riddle on p. 113 (question 69) is about him.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">6 · Amigos del Adviento</span><span class="en">6 · Advent friends</span></span><span class="pill time">10 min</span></div>
+  <h2 class="h2"><span class="es">¿Quién soy? Ellos nos enseñan a esperar</span><span class="en">Who am I? They teach us how to wait</span></h2>
+  <div class="grid4">
+   <button class="rv"><span class="h"><i>?</i><span class="es">El profeta</span><span class="en">The prophet</span></span><span class="k"><span class="es">Anuncié, muchos años antes, que una virgen tendría un hijo llamado Emmanuel.</span><span class="en">Many years before, I announced that a virgin would have a son called Emmanuel.</span></span><span class="b"><b><span class="es">Isaías.</span><span class="en">Isaiah.</span></b> <span class="es">Emmanuel significa «Dios con nosotros» (Isaías 7, 14; Mateo 1, 23).</span><span class="en">Emmanuel means "God with us" (Isaiah 7:14; Matthew 1:23).</span></span></button>
+   <button class="rv"><span class="h"><i>?</i><span class="es">El que prepara</span><span class="en">The one who prepares</span></span><span class="k"><span class="es">Vivía en el desierto y gritaba: «¡Preparen el camino del Señor!».</span><span class="en">I lived in the desert and cried out: "Prepare the way of the Lord!"</span></span><span class="b"><b><span class="es">Juan el Bautista,</span><span class="en">John the Baptist,</span></b> <span class="es">primo de Jesús (Juan 1, 23).</span><span class="en">Jesus' cousin (John 1:23).</span></span></button>
+   <button class="rv"><span class="h"><i>?</i><span class="es">La mamá</span><span class="en">The mother</span></span><span class="k"><span class="es">Un ángel me visitó y le dije a Dios: «Sí, hágase».</span><span class="en">An angel visited me and I said to God: "Yes, let it be done".</span></span><span class="b"><b><span class="es">La Virgen María.</span><span class="en">The Virgin Mary.</span></b> <span class="es">La celebramos el 8 de diciembre (Inmaculada Concepción) y el 12 (Virgen de Guadalupe).</span><span class="en">We celebrate her on 8 December (Immaculate Conception) and on the 12th (Our Lady of Guadalupe).</span></span></button>
+   <button class="rv"><span class="h"><i>?</i><span class="es">El que cuida</span><span class="en">The one who cares</span></span><span class="k"><span class="es">Un ángel me habló en sueños y cuidé a María y al Niño.</span><span class="en">An angel spoke to me in a dream and I looked after Mary and the Child.</span></span><span class="b"><b><span class="es">San José,</span><span class="en">Saint Joseph,</span></b> <span class="es">el esposo de María (Mateo 1, 20-24).</span><span class="en">Mary's husband (Matthew 1:20-24).</span></span></button>
+  </div>
+ </div>
+</section>
+
+<!-- 6 EXAMEN VELAS -->
+<style>
+.qz{display:flex;flex-direction:column;gap:14px}
+.qz .qn{font-weight:800;font-size:var(--t-small);color:var(--soft)}
+.qz .qq{font-family:var(--f-disp);font-weight:700;font-size:clamp(1.4rem,2.6vw,2.1rem);line-height:1.15;text-wrap:balance}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}}
+.qo{border:0;border-radius:18px;padding:.7em 1em;min-height:64px;font-weight:800;font-size:var(--t-body);background:var(--surface);box-shadow:0 3px 12px var(--shadow);text-align:left;transition:background .25s}
+.qo.bad{background:var(--peach);color:var(--peach-d);animation:shake .4s}
+.qo.ok{background:var(--ver);color:var(--good)}
+.qo:disabled{cursor:default}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.fb{font-weight:700;font-size:var(--t-small);border-radius:14px;padding:10px 14px;background:var(--surface)}
+.fb.ok{background:var(--ver)}
+.qbar{display:flex;gap:6px}.qbar i{flex:1;height:10px;border-radius:5px;background:var(--line)}
+.qbar i.ok{background:var(--good)}.qbar i.half{background:var(--oro-d)}.qbar i.now{outline:2px solid var(--accent);outline-offset:1px}
+.turn{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:999px;padding:5px 5px 5px 14px;box-shadow:0 3px 12px var(--shadow);font-weight:800;font-size:var(--t-small)}
+.turn button{border:0;border-radius:999px;background:var(--bg);min-width:44px;min-height:40px;font-weight:800}
+.wreath .cand.ask rect:first-of-type{stroke:var(--ink);stroke-width:4;stroke-dasharray:7 5}
+.done{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.done .big{font-family:var(--f-disp);font-weight:800;font-size:clamp(2.6rem,6vw,4.4rem);line-height:1;color:var(--famd)}
+</style>
+<section class="slide" data-fam="v" data-t-es="Examen: ¿qué recuerdas?" data-t-en="Quiz: what do you remember?" data-note-es="Examen sobre lo que vimos en el calendario. Cada niña responde en su turno (ajusta cuántas son con − y +). Si acierta a la primera, la barra se pinta de verde; si necesita otro intento, de amarillo. Cada vela que se adivina se enciende en la corona; al final se enciende la vela de Cristo." data-note-en="A quiz on what we saw in the calendar. Each child answers in turn (set how many with − and +). First-try answers turn the bar green; a second try turns it yellow. Each candle they get right lights up on the wreath; at the end the Christ candle lights.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">Examen 1 · ¿Qué recuerdas?</span><span class="en">Quiz 1 · What do you remember?</span></span><span class="pill time">10 min</span>
+   <span class="turn"><span id="turnTxt"></span><button id="plM" aria-label="−">−</button><button id="plP" aria-label="+">+</button></span>
+   <button class="btn soft" id="qReset" style="min-height:42px;padding:.3em 1em;font-size:var(--t-small)"><span class="es">Empezar de nuevo</span><span class="en">Start again</span></button></div>
+  <div class="split">
+   <svg class="wreath" data-wreath="candles" viewBox="0 0 420 300" role="img" aria-label="Corona de Adviento / Advent wreath"></svg>
+   <div class="qz" id="qz" aria-live="polite"></div>
+  </div>
+  <div class="qbar" id="qbar"></div>
+ </div>
+</section>
+
+<!-- 8 SÍ O NO -->
+<style>
+.checks{display:flex;flex-direction:column;gap:10px}
+.chk{border:0;border-radius:18px;padding:.6em 1.1em;font-weight:700;background:var(--surface);box-shadow:0 3px 10px var(--shadow);min-height:54px;display:flex;gap:.6em;align-items:center;justify-content:space-between;text-align:left}
+.chk .v{visibility:hidden;font-family:var(--f-disp);font-weight:800;border-radius:999px;padding:0 .7em;background:var(--surface);flex:none}
+.chk.shown .v{visibility:visible}
+.chk.shown.yes{background:var(--ver)}.chk.shown.no{background:var(--peach)}
+.chk.shown.yes .v{color:var(--good)}.chk.shown.no .v{color:var(--peach-d)}
+.score{font-family:var(--f-disp);font-weight:800;font-size:var(--t-h3)}
+</style>
+<section class="slide" data-fam="o" data-t-es="¿Sí o no?" data-t-en="Yes or no?" data-note-es="Lee cada frase. Todos responden a la vez con el pulgar arriba (sí) o abajo (no). Luego toca la frase para ver la respuesta. Si sale «no», pide que la corrijan." data-note-en="Read each sentence. Everyone answers at once with thumbs up (yes) or down (no). Then tap the sentence to see the answer. If it's 'no', ask them to fix it.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">Examen 2 · ¿Sí o no?</span><span class="en">Quiz 2 · Yes or no?</span></span><span class="pill time">8 min</span><span class="score" id="seen"></span></div>
+  <h2 class="h2"><span class="es">👍 o 👎 — ¡todos a la vez!</span><span class="en">👍 or 👎 — everyone at once!</span></h2>
+  <div class="checks" id="checks"></div>
+ </div>
+</section>
+
+<!-- 9 CUADERNO -->
+<style>
+.paper{--lh:clamp(42px,4.1vw,52px);position:relative;line-height:var(--lh);font-size:clamp(1.1rem,1.85vw,1.5rem);font-weight:700;background:repeating-linear-gradient(to bottom,transparent 0 calc(var(--lh) - 2px),var(--rule) calc(var(--lh) - 2px) var(--lh)) 0 0/100% var(--lh) local,var(--surface);border-radius:10px 26px 26px 10px;box-shadow:0 10px 30px var(--shadow);padding:0 clamp(18px,3vw,40px) var(--lh) clamp(60px,6.5vw,92px);flex:1}
+.paper::before{content:"";position:absolute;left:clamp(40px,4.6vw,64px);top:0;bottom:0;width:3px;background:var(--margin)}
+.paper *{margin:0}
+.paper .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(24px,4vw,56px)}
+@media (max-width:820px){.paper .cols{grid-template-columns:minmax(0,1fr)}}
+.paper .task{display:grid;grid-template-columns:1.4em minmax(0,1fr);margin-bottom:var(--lh)}
+.paper .cols>div>.task:last-child{margin-bottom:0}
+.paper .n{font-family:var(--f-disp);font-weight:800;color:var(--famd);font-size:1.15em}
+.paper .blank{display:inline-block;width:6ch;height:.9em;border-bottom:2px dashed var(--soft);vertical-align:baseline}
+.paper .mt{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:22px}
+.paper .mt>div:first-child p{white-space:nowrap}
+@media (max-width:600px){.paper .mt{grid-template-columns:minmax(0,1fr)}.paper .mt p{white-space:normal}}
+.paper .nw{white-space:nowrap}
+
+.paper .mt b{font-family:var(--f-disp);color:var(--famd);margin-right:.35em}
+.answers{background:var(--ver);border-radius:16px;padding:12px 18px;font-weight:700;font-size:var(--t-body)}
+.gamehead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.timer{display:inline-flex;align-items:center;gap:6px;background:var(--surface);border-radius:999px;padding:5px;box-shadow:0 3px 12px var(--shadow)}
+.timer button{border:0;border-radius:999px;background:var(--bg);font-weight:800;min-height:44px;padding:0 .9em;font-size:var(--t-small)}
+.timer .tt{font-family:var(--f-disp);font-weight:800;font-size:1.35rem;min-width:3.4ch;text-align:center;font-variant-numeric:tabular-nums;padding:0 .4em}
+.timer.run .tt{color:var(--accent)}
+.timer.done{animation:ring 1s 3}
+@keyframes ring{25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+</style>
+<section class="slide" data-fam="o" data-t-es="En el cuaderno" data-t-en="In our notebooks" data-note-es="Proyecta la hoja y pon 12 minutos. Cada niña copia y responde en su cuaderno con los lápices de colores. Al final, toca «Mostrar respuestas» y corrigen entre todas." data-note-en="Show the page and set 12 minutes. Each child copies and answers in her notebook with coloured pencils. At the end, tap 'Show answers' and check together.">
+ <div class="inner">
+  <div class="gamehead">
+   <div class="top"><span class="pill fam"><span class="es">Examen 3 · En el cuaderno</span><span class="en">Quiz 3 · In our notebooks</span></span><span class="pill time">15 min</span></div>
+   <div class="row">
+    <div class="timer" data-sec="720"><button data-tm="-60">−1</button><span class="tt">12:00</span><button data-tm="60">+1</button><button data-tm="go"><span class="es">Empezar</span><span class="en">Start</span></button></div>
+    <button class="btn" data-ans="a1"><span class="es">Mostrar respuestas</span><span class="en">Show answers</span></button>
+   </div>
+  </div>
+  <div class="answers" id="a1" hidden><span class="es">1) Esperanza · Paz · Alegría · Amor. 2) a) llegada o venida · b) cuatro · c) morado · d) el amor de Dios, que no tiene fin. 3) A-3 · B-4 · C-1 · D-2. 4) ¡Cada una la suya!</span><span class="en">1) Hope · Peace · Joy · Love. 2) a) arrival or coming · b) four · c) purple · d) God's love, which never ends. 3) A-3 · B-4 · C-1 · D-2. 4) Everyone writes their own!</span></div>
+  <div class="paper">
+   <div class="cols">
+    <div>
+     <div class="task"><span class="n">1</span><p><span class="es">Dibuja tu corona de Adviento. Colorea las velas: <b>morada, morada, rosada, morada</b>. Debajo de cada una escribe su nombre.</span><span class="en">Draw your Advent wreath. Colour the candles: <b>purple, purple, pink, purple</b>. Write each candle's name underneath.</span></p></div>
+     <div class="task"><span class="n">2</span><div>
+      <p><span class="es">Completa:</span><span class="en">Fill in the blanks:</span></p>
+      <p><span class="es">a) «Adviento» significa <span class="nw"><span class="blank"></span>.</span></span><span class="en">a) "Advent" means <span class="nw"><span class="blank"></span>.</span></span></p>
+      <p><span class="es">b) Domingos de Adviento: <span class="nw"><span class="blank"></span>.</span></span><span class="en">b) Sundays of Advent: <span class="nw"><span class="blank"></span>.</span></span></p>
+      <p><span class="es">c) Su color es el <span class="nw"><span class="blank"></span>.</span></span><span class="en">c) Its colour is <span class="nw"><span class="blank"></span>.</span></span></p>
+      <p><span class="es">d) El círculo significa <span class="nw"><span class="blank"></span>.</span></span><span class="en">d) The circle means <span class="nw"><span class="blank"></span>.</span></span></p>
+     </div></div>
+    </div>
+    <div>
+     <div class="task"><span class="n">3</span><div>
+      <p><span class="es">Une con una flecha:</span><span class="en">Draw a line to match:</span></p>
+      <div class="mt">
+       <div><p><b>A</b><span class="es">Isaías</span><span class="en">Isaiah</span></p><p><b>B</b><span class="es">Juan Bautista</span><span class="en">John the Baptist</span></p><p><b>C</b><span class="es">María</span><span class="en">Mary</span></p><p><b>D</b><span class="es">José</span><span class="en">Joseph</span></p></div>
+       <div><p><b>1</b><span class="es">Dijo «sí» al ángel.</span><span class="en">Said yes to God.</span></p><p><b>2</b><span class="es">Cuidó al Niño.</span><span class="en">Cared for Jesus.</span></p><p><b>3</b><span class="es">Fue un profeta.</span><span class="en">Was a prophet.</span></p><p><b>4</b><span class="es">Preparó el camino.</span><span class="en">Prepared the way.</span></p></div>
+      </div>
+     </div></div>
+     <div class="task"><span class="n">4</span><p><span class="es">Escribe una cosa buena que vas a hacer esta semana para preparar tu corazón.</span><span class="en">Write one good thing you will do this week to get your heart ready.</span></p></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- 10 MI ADVIENTO -->
+<style>
+.deeds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:820px){.deeds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.deed{border:0;border-radius:18px;padding:12px 14px;min-height:76px;text-align:left;font-weight:700;background:var(--surface);box-shadow:0 3px 10px var(--shadow);display:flex;gap:10px;align-items:center}
+.deed .s{width:30px;height:30px;flex:none;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;font-weight:800;color:var(--accent-ink)}
+.deed.on{background:var(--ver)}.deed.on .s{background:var(--good);border-color:var(--good)}
+.deed.on .s::after{content:"✓"}
+.path{height:16px;border-radius:999px;background:var(--line);overflow:hidden}
+.path i{display:block;height:100%;width:0;background:var(--good);border-radius:999px;transition:width .5s}
+</style>
+<section class="slide" data-fam="g" data-t-es="Mi Adviento" data-t-en="My Advent" data-note-es="Cada niño elige en voz alta una buena obra para esta semana y tú la marcas. Cada marca «ilumina» el camino hacia Belén. Pueden copiarla en el cuaderno (tarea 4 del juego anterior)." data-note-en="Each child chooses aloud one good deed for this week and you tick it. Each tick 'lights up' the path to Bethlehem. They can copy it into their notebook (task 4 in the previous game).">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">7 · Mi Adviento</span><span class="en">7 · My Advent</span></span><span class="pill time">7 min</span></div>
+  <h2 class="h2"><span class="es">¿Cómo preparo el camino esta semana?</span><span class="en">How will I prepare the way this week?</span></h2>
+  <div class="deeds" id="deeds"></div>
+  <div><p class="hint" id="pathTxt"></p><div class="path"><i id="pathBar"></i></div></div>
+ </div>
+</section>
+
+<!-- 11 ORACIÓN -->
+<style>
+.prayer{font-family:var(--f-hand);font-size:clamp(1.7rem,3.2vw,2.6rem);line-height:1.2;max-width:34ch}
+</style>
+<section class="slide" data-fam="o" data-t-es="Oración" data-t-en="Prayer" data-note-es="Si hay corona en el aula, enciendan la vela de esta semana (con cuidado: solo la enciende un adulto). Todos repiten la oración frase por frase y terminan cantando o diciendo «Ven, Señor Jesús»." data-note-en="If there is a wreath in the room, light this week's candle (carefully: only an adult lights it). Everyone repeats the prayer line by line and ends by singing or saying 'Come, Lord Jesus'.">
+ <div class="inner">
+  <div class="top"><span class="pill fam"><span class="es">8 · Oración</span><span class="en">8 · Prayer</span></span><span class="pill time">5 min</span></div>
+  <div class="split">
+   <div style="display:flex;flex-direction:column;gap:18px">
+    <h2 class="h2"><span class="es">Al encender la vela</span><span class="en">As we light the candle</span></h2>
+    <p class="prayer"><span class="es">Señor Jesús, encendemos esta luz porque te esperamos. Limpia nuestro corazón, enséñanos a compartir y a perdonar, para que, cuando llegue la Navidad, encuentres en nosotros una casa preparada. ¡Ven, Señor Jesús! Amén.</span><span class="en">Lord Jesus, we light this candle because we are waiting for you. Clean our hearts, teach us to share and to forgive, so that when Christmas comes you will find in us a home that is ready. Come, Lord Jesus! Amen.</span></p>
+   </div>
+   <svg class="wreath" data-wreath="prayer" viewBox="0 0 420 300" role="img" aria-label="Corona de Adviento / Advent wreath"></svg>
+  </div>
+ </div>
+</section>
+
+<div class="notes" id="notes" hidden></div>
+</main>
+
+<style>
+.nav{display:flex;align-items:center;gap:10px;padding:8px clamp(10px,2.4vw,28px) calc(8px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--line);position:relative;z-index:6}
+.navbtn{width:58px;height:58px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center;flex:none;font-size:1.6rem;font-weight:800}
+.navbtn.next{background:var(--accent);color:var(--accent-ink)}
+.navbtn:disabled{opacity:.35;cursor:default}
+.track{flex:1;display:flex;flex-direction:column;gap:4px}
+.where{font-family:var(--f-disp);font-weight:700;font-size:var(--t-small);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars{display:flex;gap:3px}
+.bar{flex:1;height:10px;border-radius:5px;border:0;padding:0;background:var(--line);opacity:.65}
+.bar.bv{background:var(--vio)}.bar.br{background:var(--ros)}.bar.bg{background:var(--ver)}.bar.bo{background:var(--oro)}
+.bar.past{opacity:1}.bar.on{opacity:1;outline:2px solid var(--accent);outline-offset:1px}
+.tool{border:0;background:var(--bg);border-radius:999px;padding:.45em .9em;font-weight:700;font-size:var(--t-small);min-height:44px}
+.tool.on{background:var(--accent);color:var(--accent-ink)}
+@media (max-width:620px){.hide-sm{display:none!important}}
+.notes{position:absolute;right:clamp(12px,3vw,32px);bottom:12px;width:min(460px,calc(100% - 24px));max-height:72%;overflow:auto;background:var(--surface);border-radius:var(--r);box-shadow:0 12px 40px var(--shadow);padding:20px 22px;font-size:var(--t-small);z-index:5;display:flex;flex-direction:column;gap:8px;border:2px solid var(--line)}
+.notes h3{font-size:1.2rem}
+.notes[hidden],[hidden]{display:none!important}
+.slide.on .inner>*{animation:rise .55s both}
+.slide.on .inner>*:nth-child(2){animation-delay:.06s}.slide.on .inner>*:nth-child(3){animation-delay:.12s}.slide.on .inner>*:nth-child(n+4){animation-delay:.18s}
+@keyframes rise{from{opacity:.001;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+<nav class="nav">
+ <button class="navbtn" id="prev" aria-label="Anterior / Previous">‹</button>
+ <div class="track"><div class="where" id="where"></div><div class="bars" id="bars"></div></div>
+ <button class="tool hide-sm" id="langBtn">ES / EN</button>
+ <button class="tool" id="noteBtn"><span class="es">Notas</span><span class="en">Notes</span></button>
+ <button class="navbtn next" id="next" aria-label="Siguiente / Next">›</button>
+</nav>
+</div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement;
+let lang='es';
+try{lang=localStorage.getItem('adv-lang')||'es'}catch(e){}
+const L=(es,en)=>lang==='en'?en:es;
+
+/* ---------- Fechas de Adviento ---------- */
+const today=new Date(); today.setHours(12,0,0,0);
+function adventStart(y){const x=new Date(y,11,25,12);let d=x.getDay();const s4=new Date(y,11,25-(d===0?7:d),12);return new Date(y,11,s4.getDate()-21,12)}
+let Y=today.getFullYear(); if(today>new Date(Y,11,25,12)) Y++;
+const start=adventStart(Y), xmas=new Date(Y,11,25,12), eve=new Date(Y,11,24,12);
+const dayMs=864e5, advLen=Math.round((xmas-start)/dayMs);
+const inAdvent=today>=start&&today<xmas;
+const week=inAdvent?Math.min(4,Math.floor((today-start)/dayMs/7)+1):(today>=xmas?4:0);
+const toXmas=Math.round((xmas-today)/dayMs);
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const ORD_ES=['','primera','segunda','tercera','cuarta'], ORD_EN=['','first','second','third','fourth'];
+
+/* ---------- Corona (SVG) ---------- */
+const CX=210,CY=212,RX=170,RY=58;
+const cand=[{x:72,base:224,c:'var(--c-vio)'},{x:160,base:178,c:'var(--c-vio)'},{x:262,base:178,c:'var(--c-ros)'},{x:350,base:224,c:'var(--c-vio)'}];
+function leaves(from,to){let s='';for(let i=0;i<64;i++){const a=i/64*Math.PI*2;const x=CX+RX*Math.cos(a),y=CY+RY*Math.sin(a);const back=Math.sin(a)<0;if(back!==(from==='back'))continue;
+ const r=(a*57.3+i*37)%360;s+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="22" ry="9" transform="rotate(${r.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${i%3?'var(--leaf)':'var(--leaf2)'}"/>`;
+ if(i%5===0)s+=`<circle cx="${(x+8).toFixed(1)}" cy="${(y-6).toFixed(1)}" r="5.5" fill="var(--berry)"/>`}return s}
+function candle(c,i,h=96){const top=c.base-h;return `<g class="cand" data-ci="${i}"><circle class="glow" cx="${c.x}" cy="${top-20}" r="34" fill="#FFD66B"/><rect x="${c.x-15}" y="${top}" width="30" height="${h}" rx="7" fill="${c.c}"/><rect x="${c.x-15}" y="${top}" width="9" height="${h}" rx="5" fill="#fff" opacity=".22"/><line x1="${c.x}" y1="${top}" x2="${c.x}" y2="${top-8}" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><path class="flame" d="M${c.x} ${top-40} C ${c.x+13} ${top-24}, ${c.x+10} ${top-6}, ${c.x} ${top-6} C ${c.x-10} ${top-6}, ${c.x-13} ${top-24}, ${c.x} ${top-40} Z" fill="#FFB238"/></g>`}
+function wreathSVG(){
+ const back=cand.filter((_,i)=>i===1||i===2), front=cand.filter((_,i)=>i===0||i===3);
+ const center={x:CX,base:200,c:'var(--c-wht)'};
+ return `<ellipse cx="${CX}" cy="${CY+30}" rx="${RX+24}" ry="${RY-6}" fill="var(--shadow)"/>`+
+ `<ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="none" stroke="var(--leaf2)" stroke-width="30"/>`+
+ leaves('back')+back.map(c=>candle(c,cand.indexOf(c))).join('')+
+ `<g class="cand" data-ci="4"><circle class="glow" cx="${CX}" cy="62" r="34" fill="#FFD66B"/><rect class="opt" x="${CX-17}" y="80" width="34" height="122" rx="8" fill="var(--c-wht)" stroke="var(--soft)" stroke-width="2"/><line x1="${CX}" y1="80" x2="${CX}" y2="72" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/><path class="flame" d="M${CX} 40 C ${CX+13} 56, ${CX+10} 74, ${CX} 74 C ${CX-10} 74, ${CX-13} 56, ${CX} 40 Z" fill="#FFB238"/></g>`+
+ leaves('front')+front.map(c=>candle(c,cand.indexOf(c))).join('');
+}
+const lit={cal:new Set(),cover:new Set(),parts:new Set([0,1,2,3]),candles:new Set(),prayer:new Set()};
+for(let i=0;i<week;i++){lit.cover.add(i);lit.prayer.add(i)}
+if(!inAdvent&&today>=xmas){lit.cover.add(4)}
+if(week===0){lit.prayer.add(0)}
+function paintWreaths(){for(const s of $$('svg[data-wreath]')){if(!s.dataset.done){s.innerHTML=wreathSVG();s.dataset.done=1}
+ const set=lit[s.dataset.wreath];for(const g of $$('.cand',s))g.classList.toggle('lit',set.has(+g.dataset.ci))}}
+paintWreaths();
+
+/* ---------- Texto de hoy / calendario ---------- */
+function fmt(d){return lang==='en'?`${d.getDate()} ${MON[d.getMonth()]}`:`${d.getDate()} de ${MES[d.getMonth()]}`}
+function renderDates(){
+ $('#todayLine').textContent=inAdvent?L(`Hoy estamos en la ${ORD_ES[week]} semana de Adviento: faltan ${toXmas} días para Navidad.`,`Today we are in the ${ORD_EN[week]} week of Advent: ${toXmas} days to go until Christmas.`)
+  :L(`El próximo Adviento empieza el domingo ${fmt(start)}.`,`Next Advent begins on Sunday ${fmt(start)}.`);
+ $('#advDays').textContent=advLen;
+ $('#advYear').textContent=L(`en ${Y}`,`in ${Y}`);
+ $('#toGo').textContent=inAdvent?L(`¡Faltan ${toXmas} días para Navidad!`,`${toXmas} days until Christmas!`):'';
+ const dh=lang==='en'?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+ let h=dh.map(x=>`<span class="dh">${x}</span>`).join('');
+ for(let i=0;i<=advLen;i++){const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i,12);const w=Math.min(4,Math.floor(i/7)+1);
+  const isX=i===advLen, sun=d.getDay()===0&&!isX, dd=d.getDate(), m=d.getMonth();
+  const fe=m===11&&(dd===8||dd===12)&&!sun;
+  const now=d.toDateString()===today.toDateString();
+  let lab='';if(sun)lab=`<small>${L(['','1.er','2.º','3.er','4.º'][w]+' dom.',['','1st','2nd','3rd','4th'][w]+' Sun')}</small>`;if(isX)lab=`<small>${L('Navidad','Christmas')}</small>`;
+  const key=isX?'x':sun?'s'+w:fe?'f'+dd:'';
+  const cls=`d ${isX?'xmas':'w'+w}${sun?' sun':''}${fe?' fe':''}${now?' now':''}${key&&key===calSel?' sel':''}`;
+  h+=key?`<button class="${cls}" data-cal="${key}" aria-label="${fmt(d)}">${dd}${lab}</button>`:`<span class="${cls}" title="${fmt(d)}">${dd}${lab}</span>`}
+ $('#cal').innerHTML=h;
+ renderInfo();
+}
+const CAN=[
+ {n:['Esperanza','Hope'],t:['Vela de los Profetas','The Prophets\' candle'],m:['Los profetas, como Isaías, anunciaron que vendría el Salvador. Confiamos en que Dios siempre cumple sus promesas.','The prophets, like Isaiah, announced that the Saviour would come. We trust that God always keeps his promises.'],a:['Esta semana: rezo y confío en Dios.','This week: I pray and trust God.']},
+ {n:['Paz','Peace'],t:['Vela de Belén','The Bethlehem candle'],m:['Jesús es el Príncipe de la Paz. Juan el Bautista nos invita a preparar el camino: limpiar el corazón y hacer las paces.','Jesus is the Prince of Peace. John the Baptist invites us to prepare the way: clean our hearts and make peace.'],a:['Esta semana: hago las paces con alguien.','This week: I make peace with someone.']},
+ {n:['Alegría','Joy'],t:['Vela de los Pastores','The Shepherds\' candle'],m:['Es el domingo de Gaudete: «¡Alégrense, el Señor está cerca!». Los pastores se llenaron de alegría con la noticia del nacimiento de Jesús.','It is Gaudete Sunday: "Rejoice, the Lord is near!". The shepherds were filled with joy at the news of Jesus\' birth.'],a:['Esta semana: alegro a alguien de mi familia.','This week: I bring joy to someone in my family.']},
+ {n:['Amor','Love'],t:['Vela de los Ángeles','The Angels\' candle'],m:['Dios nos ama tanto que nos dio a su Hijo. Este año, el evangelio de este domingo es el ángel que visita a María.','God loves us so much that he gave us his Son. This year, this Sunday\'s Gospel is the angel visiting Mary.'],a:['Esta semana: hago algo con amor sin que me lo pidan.','This week: I do something loving without being asked.']}];
+const FE={
+ f8:{ico:'🤍',k:['8 de diciembre · Solemnidad','8 December · Solemnity'],n:['La Inmaculada Concepción','The Immaculate Conception'],
+  p:[['¿Qué celebramos? Que Dios preparó a María para ser la mamá de Jesús: desde el primer momento de su vida, en el vientre de su mamá, santa Ana, María nunca tuvo pecado, ni siquiera el pecado original.','What do we celebrate? That God prepared Mary to be Jesus\' mother: from the very first moment of her life, in the womb of her mother, Saint Anne, Mary never had any sin, not even original sin.'],
+     ['¡Ojo! No es el día en que María esperó a Jesús: es el comienzo de la vida de la propia María.','Careful! It is not the day Mary became pregnant with Jesus: it is the beginning of Mary\'s own life.'],
+     ['En 1858, en Lourdes (Francia), la Virgen le dijo a santa Bernardita: «Yo soy la Inmaculada Concepción».','In 1858, in Lourdes (France), Our Lady told Saint Bernadette: "I am the Immaculate Conception".']],
+  a:['En Adviento, María nos enseña a tener el corazón limpio para recibir a Jesús.','In Advent, Mary teaches us to keep our hearts clean to welcome Jesus.']},
+ f12:{ico:'🌹',k:['12 de diciembre · Fiesta','12 December · Feast'],n:['Nuestra Señora de Guadalupe','Our Lady of Guadalupe'],
+  p:[['En diciembre de 1531, en el cerro del Tepeyac (México), la Virgen se apareció a san Juan Diego, un indígena humilde, y le habló en su idioma, el náhuatl.','In December 1531, on Tepeyac hill (Mexico), Our Lady appeared to Saint Juan Diego, a humble indigenous man, and spoke to him in his own language, Nahuatl.'],
+     ['Le pidió que el obispo construyera allí una iglesia. Como señal, Juan Diego encontró rosas en pleno invierno, las llevó en su tilma (su manto) y, al abrirla, apareció la imagen de la Virgen.','She asked him to tell the bishop to build a church there. As a sign, Juan Diego found roses in the middle of winter, carried them in his tilma (his cloak) and, when he opened it, the image of Our Lady appeared.'],
+     ['En la imagen, María lleva una cinta en la cintura: muchos la ven como señal de que está esperando a Jesús. ¡Espera, como nosotros en Adviento! Es la patrona de América.','In the image, Mary wears a ribbon round her waist: many see it as a sign that she is expecting Jesus. She is waiting, just like us in Advent! She is the patroness of the Americas.']],
+  a:['Ella le dijo a Juan Diego: «¿No estoy yo aquí, que soy tu madre?».','She told Juan Diego: "Am I not here, I who am your mother?"']},
+ x:{ico:'⭐',k:['25 de diciembre','25 December'],n:['¡Navidad! Nace Jesús','Christmas! Jesus is born'],
+  p:[['Se encienden las cuatro velas y, si la corona la tiene, la vela blanca del centro: la vela de Cristo. La espera terminó: ¡Jesús, la luz del mundo, ha nacido!','All four candles are lit and, if the wreath has one, the white candle in the middle: the Christ candle. The waiting is over: Jesus, the light of the world, is born!']],
+  a:['Ese día volvemos a cantar el Gloria, como los ángeles en Belén.','That day we sing the Gloria again, like the angels in Bethlehem.']}};
+let calSel=inAdvent?'s'+week:'s1';
+function renderInfo(){const box=$('#calInfo');const k=calSel;box.classList.toggle('feast',k[0]==='f');box.classList.toggle('xm',k==='x');
+ if(k[0]==='s'){const w=+k[1],c=CAN[w-1];lit.cal=new Set([...Array(w).keys()]);
+  box.innerHTML=`<svg class="wreath" data-wreath="cal" viewBox="0 0 420 300" role="img"></svg><div class="story"><span class="kick">${L(['','1.er','2.º','3.er','4.º'][w]+' domingo · vela '+(w===3?'rosada':'morada'),['','1st','2nd','3rd','4th'][w]+' Sunday · '+(w===3?'pink':'purple')+' candle')}</span><h3>${L(c.n[0],c.n[1])}</h3><p>${L(c.m[0],c.m[1])}</p><span class="hint">${L(c.t[0],c.t[1])}</span><span class="act">${L(c.a[0],c.a[1])}</span></div>`}
+ else{const f=FE[k];if(k==='x')lit.cal=new Set([0,1,2,3,4]);
+  box.innerHTML=(k==='x'?`<svg class="wreath" data-wreath="cal" viewBox="0 0 420 300" role="img"></svg>`:'')+`<div class="story"><span class="kick">${L(f.k[0],f.k[1])}</span><h3>${L(f.n[0],f.n[1])}</h3>${f.p.map(x=>`<p>${L(x[0],x[1])}</p>`).join('')}<span class="act">${L(f.a[0],f.a[1])}</span></div>`}
+ paintWreaths()}
+
+/* ---------- ¿Sí o no? ---------- */
+const Q=[['El Adviento tiene cuatro domingos.','Advent has four Sundays.',1],
+['El color del Adviento es el verde.','The colour of Advent is green.',0],
+['Isaías fue un profeta que anunció al Emmanuel.','Isaiah was a prophet who announced Emmanuel.',1],
+['El círculo de la corona no tiene principio ni fin, como el amor de Dios.','The circle of the wreath has no beginning and no end, like God\'s love.',1],
+['En Adviento solo esperamos los regalos.','In Advent we only wait for presents.',0],
+['Juan el Bautista dijo: «¡Preparen el camino del Señor!».','John the Baptist said: "Prepare the way of the Lord!"',1],
+['Con el Adviento empieza el año de la Iglesia.','Advent begins the Church\'s year.',1],
+['Jesús viene solo una vez, en Navidad.','Jesus comes only once, at Christmas.',0]];
+function renderChecks(){$('#checks').innerHTML=Q.map((q,i)=>`<button class="chk ${q[2]?'yes':'no'}" data-q="${i}"><span>${i+1}. ${L(q[0],q[1])}</span><span class="v">${q[2]?L('Sí','Yes'):L('No','No')}</span></button>`).join('');updSeen()}
+function updSeen(){const n=$$('.chk.shown').length;$('#seen').textContent=`${n} / ${Q.length}`}
+
+/* ---------- Mi Adviento ---------- */
+const D=[['Rezar en familia antes de dormir','Pray as a family before bed'],['Ayudar en casa sin que me lo pidan','Help at home without being asked'],['Perdonar a alguien','Forgive someone'],['Compartir un juguete o un dulce','Share a toy or a treat'],['Decir algo bonito a alguien','Say something kind to someone'],['Ir a Misa el domingo','Go to Mass on Sunday'],['Llamar a mis abuelos','Call my grandparents'],['Dar gracias antes de comer','Say thank you before meals'],['Pedir perdón cuando me equivoco','Say sorry when I get it wrong']];
+const chosen=new Set();
+function renderDeeds(){$('#deeds').innerHTML=D.map((d,i)=>`<button class="deed${chosen.has(i)?' on':''}" data-d="${i}" aria-pressed="${chosen.has(i)}"><span class="s"></span><span>${L(d[0],d[1])}</span></button>`).join('');
+ const n=chosen.size;$('#pathBar').style.width=Math.min(100,n/Math.min(D.length,6)*100)+'%';
+ $('#pathTxt').textContent=n?L(`${n} buenas obras: ¡el camino a Belén se ilumina!`,`${n} good deeds: the path to Bethlehem is lighting up!`):L('Toca una buena obra para elegirla.','Tap a good deed to choose it.')}
+
+/* ---------- Navegación ---------- */
+const slides=$$('.slide'), stage=$('#stage');
+let cur=0, notesOn=false;
+$('#bars').innerHTML=slides.map((s,i)=>`<button class="bar b${s.dataset.fam}" data-go="${i}" aria-label="${i+1}"></button>`).join('');
+function go(i){cur=Math.max(0,Math.min(slides.length-1,i));
+ slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+ stage.dataset.fam=slides[cur].dataset.fam;
+ $$('.bar').forEach((b,k)=>{b.classList.toggle('on',k===cur);b.classList.toggle('past',k<cur)});
+ $('#prev').disabled=cur===0;$('#next').disabled=cur===slides.length-1;
+ $('#where').textContent=`${cur+1}/${slides.length} · ${slides[cur].dataset[lang==='en'?'tEn':'tEs']}`;
+ renderNote();try{history.replaceState(null,'','#s'+cur)}catch(e){}}
+function renderNote(){const n=$('#notes');n.hidden=!notesOn;$('#noteBtn').classList.toggle('on',notesOn);
+ if(notesOn){n.innerHTML=`<h3>${L('Notas para la catequista','Notes for the catechist')}</h3><p></p>`;n.querySelector('p').textContent=slides[cur].dataset[lang==='en'?'noteEn':'noteEs']}}
+function setLang(l){lang=l;root.dataset.lang=l;root.lang=l;try{localStorage.setItem('adv-lang',l)}catch(e){}
+ $$('[data-setlang]').forEach(b=>b.classList.toggle('on',b.dataset.setlang===l));
+ renderDates();renderChecks();renderDeeds();if(QS.length)renderQuiz();go(cur)}
+
+document.addEventListener('click',e=>{const t=e.target;
+ const g=t.closest('[data-go]');if(g){go(+g.dataset.go);return}
+ const sl=t.closest('[data-setlang]');if(sl){setLang(sl.dataset.setlang);return}
+ const rv=t.closest('.rv');if(rv){rv.classList.toggle('open');return}
+ const ck=t.closest('.chk');if(ck){ck.classList.add('shown');updSeen();return}
+ const dd=t.closest('.deed');if(dd){const i=+dd.dataset.d;chosen.has(i)?chosen.delete(i):chosen.add(i);renderDeeds();return}
+ const cl=t.closest('[data-cal]');if(cl){calSel=cl.dataset.cal;renderDates();return}
+ const an=t.closest('[data-ans]');if(an){const a=$('#'+an.dataset.ans);a.hidden=!a.hidden;return}
+});
+
+/* ---------- Examen: ¿qué recuerdas? ---------- */
+const ORD=[['1.er','1st'],['2.º','2nd'],['3.er','3rd'],['4.º','4th']];
+const NM=CAN.map(c=>c.n);
+const QB=[0,1,2,3].map(i=>({c:i,q:[`¿Cómo se llama la vela del ${ORD[i][0]} domingo?`,`What is the name of the ${ORD[i][1]} Sunday candle?`],o:NM,a:i,f:CAN[i].m}));
+QB.push({q:['¿Qué vela es rosada?','Which candle is pink?'],o:ORD.map(o=>[`La del ${o[0]} domingo`,`The ${o[1]} Sunday one`]),a:2,f:['¡Sí! El 3.er domingo es Gaudete: «¡Alégrense!».','Yes! The 3rd Sunday is Gaudete: "Rejoice!".']},
+ {q:['¿Qué celebramos el 8 de diciembre?','What do we celebrate on 8 December?'],o:[['La Navidad','Christmas'],['La Inmaculada Concepción','The Immaculate Conception'],['La Virgen de Guadalupe','Our Lady of Guadalupe'],['San José','Saint Joseph']],a:1,f:FE.f8.p[0]},
+ {q:['La Inmaculada Concepción significa que…','The Immaculate Conception means that…'],o:[['María nunca tuvo pecado, desde el primer momento de su vida','Mary never had any sin, from the first moment of her life'],['Es el día en que María esperó a Jesús','It is the day Mary became pregnant with Jesus'],['Es el cumpleaños de Jesús','It is Jesus\' birthday'],['María fue a Belén','Mary went to Bethlehem']],a:0,f:FE.f8.p[1]},
+ {q:['¿A quién se le apareció la Virgen de Guadalupe?','To whom did Our Lady of Guadalupe appear?'],o:[['A santa Bernardita','Saint Bernadette'],['A san Juan Diego','Saint Juan Diego'],['A Juan el Bautista','John the Baptist'],['Al profeta Isaías','The prophet Isaiah']],a:1,f:FE.f12.p[0]},
+ {q:['¿Qué encontró Juan Diego en pleno invierno?','What did Juan Diego find in the middle of winter?'],o:[['Nieve','Snow'],['Una estrella','A star'],['Rosas','Roses'],['Un corderito','A little lamb']],a:2,f:FE.f12.p[1]},
+ {q:['El día de Navidad, ¿cuántas velas se encienden?','On Christmas Day, how many candles are lit?'],o:[['Una','One'],['Dos','Two'],['Tres','Three'],['Todas, y la blanca de Cristo','All of them, and the white Christ candle']],a:3,f:FE.x.p[0]});
+let QS=[],qi=0,tries=0,res=[],players=2,turn=0;
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function quizStart(){const c=shuffle(QB.slice(0,4)), r=shuffle(QB.slice(4));QS=[...c,...r].map(q=>({...q,ord:shuffle([...q.o.keys()])}));qi=0;tries=0;res=[];turn=0;lit.candles=new Set();renderQuiz()}
+function renderQuiz(){const box=$('#qz');
+ $('#turnTxt').textContent=players>1?L(`Turno: jugadora ${turn+1} de ${players}`,`Turn: player ${turn+1} of ${players}`):L('1 jugadora','1 player');
+ $('#qbar').innerHTML=QS.map((q,i)=>`<i class="${res[i]===1?'ok':res[i]===2?'half':''}${i===qi?' now':''}"></i>`).join('');
+ for(const g of $$('svg[data-wreath="candles"] .cand'))g.classList.toggle('ask',qi<QS.length&&QS[qi].c===+g.dataset.ci&&!lit.candles.has(+g.dataset.ci));
+ if(qi>=QS.length){const ok=res.filter(x=>x===1).length;lit.candles.add(4);paintWreaths();
+  box.innerHTML=`<div class="done"><span class="big">${ok} / ${QS.length}</span><p class="qq">${L('¡Muy bien! La corona está completa y la vela de Cristo brilla.','Well done! The wreath is complete and the Christ candle is shining.')}</p><p class="hint">${L('Verde = a la primera · Amarillo = con otro intento','Green = first try · Yellow = with another try')}</p><button class="btn" data-q="again">${L('Jugar otra vez','Play again')}</button></div>`;return}
+ const q=QS[qi];paintWreaths();
+ box.innerHTML=`<span class="qn">${L('Pregunta','Question')} ${qi+1} / ${QS.length}</span><p class="qq">${L(q.q[0],q.q[1])}</p><div class="opts">${q.ord.map(k=>`<button class="qo" data-o="${k}">${L(q.o[k][0],q.o[k][1])}</button>`).join('')}</div><div id="qfb"></div>`}
+function answer(btn){const q=QS[qi],k=+btn.dataset.o;if(btn.disabled)return;
+ if(k===q.a){btn.classList.add('ok');$$('.qo').forEach(b=>b.disabled=true);res[qi]=tries?2:1;if(q.c!==undefined){lit.candles.add(q.c);paintWreaths()}
+  $('#qfb').innerHTML=`<p class="fb ok">${L('¡Correcto! ','Correct! ')}${L(q.f[0],q.f[1])}</p><div class="row" style="margin-top:10px"><button class="btn" data-q="next">${qi+1<QS.length?L('Siguiente pregunta →','Next question →'):L('Ver resultado →','See result →')}</button></div>`}
+ else{tries++;btn.classList.add('bad');btn.disabled=true;$('#qfb').innerHTML=`<p class="fb">${L('¡Casi! Inténtalo otra vez.','Nearly! Try again.')}</p>`}}
+$('#qz').addEventListener('click',e=>{const o=e.target.closest('.qo');if(o){answer(o);return}const n=e.target.closest('[data-q]');if(!n)return;
+ if(n.dataset.q==='next'){qi++;tries=0;turn=(turn+1)%players;renderQuiz()}else quizStart()});
+$('#qReset').addEventListener('click',quizStart);
+$('#plM').addEventListener('click',()=>{players=Math.max(1,players-1);turn%=players;renderQuiz()});
+$('#plP').addEventListener('click',()=>{players=Math.min(10,players+1);renderQuiz()});
+quizStart();
+$('#prev').addEventListener('click',()=>go(cur-1));
+$('#next').addEventListener('click',()=>go(cur+1));
+$('#noteBtn').addEventListener('click',()=>{notesOn=!notesOn;renderNote()});
+$('#langBtn').addEventListener('click',()=>setLang(lang==='es'?'en':'es'));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+let sx=null;stage.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+stage.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>70)go(cur+(dx<0?1:-1));sx=null},{passive:true});
+
+/* Temporizador */
+for(const tm of $$('.timer')){let left=+tm.dataset.sec,id=null;const tt=$('.tt',tm);
+ const show=()=>{tt.textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`};
+ tm.addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(!b)return;const v=b.dataset.tm;
+  if(v==='go'){if(id){clearInterval(id);id=null;tm.classList.remove('run')}else{tm.classList.remove('done');id=setInterval(()=>{left--;show();if(left<=0){clearInterval(id);id=null;tm.classList.remove('run');tm.classList.add('done');left=0;show()}},1000);tm.classList.add('run')}}
+  else{left=Math.max(30,left+ +v);show()}});show()}
+
+const h=parseInt((location.hash||'').replace('#s',''),10);
+cur=isNaN(h)?0:h;
+setLang(lang);
+}
+</script>
+</body>
+</html>
